@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kieran Kelly&#39;s projects: backquest, Nexus and notables in depth, plus the rest of the GitHub index. Rust, Go, Swift and TypeScript, all public.">
+    <meta name="theme-color" content="#060b14">
+    <meta property="og:title" content="Projects | Kieran Kelly">
+    <meta property="og:description" content="backquest, Nexus and notables in depth, plus the rest of the GitHub index.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chadnerd.lol/projects.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='90' fill='%232dd4bf' text-anchor='middle' dominant-baseline='central' font-family='Times New Roman, serif'%3EK%3C/text%3E%3C/svg%3E">
+    <title>Projects | Kieran Kelly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@1.41.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'SF Mono', 'monospace'],
+                    },
+                    colors: {
+                        'primary-dark': '#060b14',
+                        'accent-neon': '#2dd4bf',
+                        'accent-blue': '#38bdf8',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="assets/site.css">
+    <noscript><style>.reveal, .nx-tile, .nx-spark-dot, .nt-line, .tk-row, .enc-services li { opacity: 1; transform: none; } .nx-spark { stroke-dashoffset: 0; }</style></noscript>
+
+</head>
+<body>
+
+    <!-- Background layers -->
+    <div id="bg" aria-hidden="true">
+        <div id="bg-dots"></div>
+        <div class="blob" id="blob-a"></div>
+        <div class="blob" id="blob-b"></div>
+        <div class="blob" id="blob-c"></div>
+        <div id="bg-vignette"></div>
+    </div>
+
+    <!-- Ambient three.js object -->
+    <div id="ambient-canvas" aria-hidden="true"></div>
+
+    <!-- Film grain -->
+    <div id="grain" aria-hidden="true"></div>
+
+    <!-- Cursor glow (fine pointers only) -->
+    <div id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Scroll progress bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Ripple container -->
+    <div id="ripple-container"></div>
+
+    <!-- Floating notification container -->
+    <div id="floating-notification-container" class="fixed inset-0 pointer-events-none z-[100]"></div>
+
+
+
+    <!-- ── HEADER ── -->
+    <header class="fixed top-0 z-30 w-full">
+        <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" id="header-logo"
+               class="font-mono text-sm tracking-wider transition-opacity duration-200 hover:opacity-80">
+                <span class="text-slate-500 logo-path">~/kieran</span><span class="text-accent-blue"> $ </span><span class="text-accent-neon font-bold">K.K.</span>
+            </a>
+            <div class="flex items-center gap-5 sm:gap-7">
+                <a href="index.html#experience" class="nav-link">experience</a>
+                <a href="index.html#encogito"   class="nav-link hidden sm:inline">encogito</a>
+                <a href="index.html#toolkit"    class="nav-link hidden md:inline">toolkit</a>
+                <a href="#projects"             class="nav-link">projects</a>
+                <a href="index.html#contact"    class="nav-link">contact</a>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <!-- ── PROJECTS — this page's only section. The ghost numeral stays 01: it is the first and only one here. ── -->
+    <section id="projects" class="pt-28 sm:pt-32 pb-24 sm:pb-28 max-w-5xl mx-auto px-5 sm:px-8 relative">
+
+        <p class="h-rev mb-10 sm:mb-12 relative z-10" style="animation-delay:0.1s">
+            <a href="index.html" class="back-link"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>back to the main page</a>
+        </p>
+
+        <div class="relative text-center mb-16 sm:mb-20 reveal z-10">
+            <span class="sec-ghost" aria-hidden="true">01</span>
+            <div class="relative">
+                <span class="kicker">// 01 — builds</span>
+                <h2 class="font-display text-4xl sm:text-[2.75rem] font-bold tracking-tight text-slate-100">Projects</h2>
+                <div class="heading-rule"></div>
+                <p class="sec-intro">Three in depth, the rest as an index. All of it is public on GitHub.</p>
+            </div>
+        </div>
+
+        <div class="space-y-12 sm:space-y-16 relative z-10">
+
+            <!-- backquest -->
+            <div class="reveal zoom" id="backquest">
+                <div class="card overflow-hidden">
+                    <div class="feat">
+                        <div class="feat-vis">
+                            <svg viewBox="0 0 320 180" aria-hidden="true">
+                                <!-- pc -->
+                                <rect x="24" y="50" width="88" height="58" rx="6" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+                                <rect x="31" y="57" width="74" height="40" rx="2" fill="rgba(56,189,248,0.06)"/>
+                                <rect x="54" y="110" width="28" height="5" rx="1" fill="rgba(148,163,184,0.22)"/>
+                                <line x1="42" y1="119" x2="94" y2="119" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" stroke-linecap="round"/>
+                                <text x="68" y="136" class="bq-lbl" text-anchor="middle">windows 11 · wintun</text>
+                                <!-- headset -->
+                                <rect x="216" y="60" width="82" height="46" rx="16" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+                                <rect x="228" y="72" width="22" height="22" rx="7" fill="rgba(45,212,191,0.10)" stroke="rgba(45,212,191,0.35)"/>
+                                <rect x="264" y="72" width="22" height="22" rx="7" fill="rgba(45,212,191,0.10)" stroke="rgba(45,212,191,0.35)"/>
+                                <path d="M216 83 h-6 M298 83 h6" stroke="rgba(148,163,184,0.25)" stroke-width="3" stroke-linecap="round"/>
+                                <text x="257" y="136" class="bq-lbl" text-anchor="middle">quest 3 · relay</text>
+                                <!-- usb-c link: base line + two dashed traffic lanes -->
+                                <line x1="112" y1="83" x2="216" y2="83" stroke="rgba(148,163,184,0.18)" stroke-width="1.5"/>
+                                <line class="flow flow-r" x1="112" y1="79" x2="216" y2="79"/>
+                                <line class="flow flow-l" x1="112" y1="87" x2="216" y2="87"/>
+                                <text x="164" y="70" class="bq-lbl" text-anchor="middle">usb-c · adb forward</text>
+                                <!-- wifi leaving the headset -->
+                                <g transform="translate(257 52)">
+                                    <circle r="2.2" fill="#2dd4bf"/>
+                                    <path class="bq-arc" style="--i:0" d="M-8 -6 a 11 11 0 0 1 16 0"/>
+                                    <path class="bq-arc" style="--i:1" d="M-14 -11 a 19 19 0 0 1 28 0"/>
+                                    <path class="bq-arc" style="--i:2" d="M-20 -16 a 27 27 0 0 1 40 0"/>
+                                </g>
+                            </svg>
+                            <span class="feat-cap">// pc → usb-c → quest 3 → wifi. dashes are traffic: teal out, blue back</span>
+                        </div>
+                        <div class="feat-body">
+                            <p class="font-mono text-xs text-slate-600 mb-4">~/backquest <span class="text-slate-700">·</span> rust</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-4">backquest</h3>
+                            <p class="feat-lede mb-4">
+                                Gives a Windows 11 PC with no network of its own internet through a Quest 3's WiFi,
+                                over a USB-C cable.
+                            </p>
+                            <p class="feat-para mb-7">
+                                gnirehtet in reverse: a <code>wintun</code> adapter captures the PC's traffic, and a
+                                relay on the headset, reached through <code>adb forward</code>, carries it out over
+                                the Quest's WiFi.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-7">
+                                <span class="chip">Rust</span>
+                                <span class="chip">wintun</span>
+                                <span class="chip">adb</span>
+                                <span class="chip">Quest 3</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/5">
+                                <span class="status-line"><b>status</b>works end to end on my hardware</span>
+                                <a href="https://github.com/KieranK07/backquest" target="_blank" rel="noopener" class="repo-link">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>KieranK07/backquest
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nexus -->
+            <div class="reveal zoom" id="nexus">
+                <div class="card overflow-hidden">
+                    <div class="feat flip">
+                        <div class="feat-vis">
+                            <svg viewBox="0 0 320 180" aria-hidden="true">
+                                <!-- window -->
+                                <rect x="24" y="14" width="272" height="150" rx="8" fill="rgba(6,11,20,0.82)" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+                                <rect x="25" y="15" width="270" height="14" fill="rgba(148,163,184,0.08)"/>
+                                <text x="34" y="25" class="nx-lbl">nexus</text>
+                                <text x="256" y="25" class="nx-lbl" text-anchor="end" style="fill:rgba(45,212,191,0.75)">passkey</text>
+                                <g transform="translate(268 22)" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round">
+                                    <circle cx="0" cy="0" r="3.2"/>
+                                    <path d="M3.2 0 h12 M10 0 v3.5 M14 0 v2.5"/>
+                                </g>
+                                <!-- mail -->
+                                <g class="nx-tile" style="--i:0">
+                                    <rect x="32" y="38" width="80" height="52" rx="4" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.12)"/>
+                                    <text x="38" y="48" class="nx-lbl">mail</text>
+                                    <rect x="38" y="55" width="60" height="4" rx="2" fill="rgba(148,163,184,0.22)"/>
+                                    <rect x="38" y="64" width="48" height="4" rx="2" fill="rgba(148,163,184,0.14)"/>
+                                    <rect x="38" y="73" width="66" height="4" rx="2" fill="rgba(148,163,184,0.14)"/>
+                                    <rect x="38" y="82" width="40" height="4" rx="2" fill="rgba(148,163,184,0.10)"/>
+                                </g>
+                                <!-- calendar -->
+                                <g class="nx-tile" style="--i:1">
+                                    <rect x="120" y="38" width="80" height="52" rx="4" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.12)"/>
+                                    <text x="126" y="48" class="nx-lbl">calendar</text>
+                                    <g fill="rgba(148,163,184,0.16)">
+                                        <rect x="126" y="55" width="7" height="7" rx="1"/><rect x="136" y="55" width="7" height="7" rx="1"/><rect x="146" y="55" width="7" height="7" rx="1"/><rect x="156" y="55" width="7" height="7" rx="1"/><rect x="166" y="55" width="7" height="7" rx="1"/><rect x="176" y="55" width="7" height="7" rx="1"/><rect x="186" y="55" width="7" height="7" rx="1"/>
+                                        <rect x="126" y="65" width="7" height="7" rx="1"/><rect x="136" y="65" width="7" height="7" rx="1"/><rect x="146" y="65" width="7" height="7" rx="1"/><rect x="156" y="65" width="7" height="7" rx="1" fill="#2dd4bf"/><rect x="166" y="65" width="7" height="7" rx="1"/><rect x="176" y="65" width="7" height="7" rx="1"/><rect x="186" y="65" width="7" height="7" rx="1"/>
+                                        <rect x="126" y="75" width="7" height="7" rx="1"/><rect x="136" y="75" width="7" height="7" rx="1"/><rect x="146" y="75" width="7" height="7" rx="1"/><rect x="156" y="75" width="7" height="7" rx="1"/><rect x="166" y="75" width="7" height="7" rx="1" fill="rgba(56,189,248,0.6)"/><rect x="176" y="75" width="7" height="7" rx="1"/><rect x="186" y="75" width="7" height="7" rx="1"/>
+                                    </g>
+                                </g>
+                                <!-- net worth -->
+                                <g class="nx-tile" style="--i:2">
+                                    <rect x="208" y="38" width="80" height="52" rx="4" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.12)"/>
+                                    <text x="214" y="48" class="nx-lbl">net worth</text>
+                                    <path class="nx-spark" d="M214 80 L226 76 L238 78 L250 70 L262 72 L274 62 L282 58" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle class="nx-spark-dot" cx="282" cy="58" r="2.2" fill="#2dd4bf"/>
+                                </g>
+                                <!-- home -->
+                                <g class="nx-tile" style="--i:3">
+                                    <rect x="32" y="98" width="80" height="56" rx="4" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.12)"/>
+                                    <text x="38" y="108" class="nx-lbl">home</text>
+                                    <rect x="38" y="116" width="22" height="10" rx="5" fill="rgba(45,212,191,0.35)"/><circle cx="55" cy="121" r="3.5" fill="#2dd4bf"/>
+                                    <rect x="38" y="132" width="22" height="10" rx="5" fill="rgba(148,163,184,0.18)"/><circle cx="43" cy="137" r="3.5" fill="rgba(148,163,184,0.5)"/>
+                                    <rect x="72" y="116" width="22" height="10" rx="5" fill="rgba(45,212,191,0.35)"/><circle cx="89" cy="121" r="3.5" fill="#2dd4bf"/>
+                                    <rect x="72" y="132" width="22" height="10" rx="5" fill="rgba(148,163,184,0.18)"/><circle cx="77" cy="137" r="3.5" fill="rgba(148,163,184,0.5)"/>
+                                </g>
+                                <!-- pty -->
+                                <g class="nx-tile" style="--i:4">
+                                    <rect x="120" y="98" width="168" height="56" rx="4" fill="rgba(0,0,0,0.35)" stroke="rgba(148,163,184,0.12)"/>
+                                    <text x="126" y="108" class="nx-lbl">pty</text>
+                                    <text x="126" y="122" class="nx-code"><tspan fill="#2dd4bf">$</tspan> whoami</text>
+                                    <text x="126" y="134" class="nx-code">kieran</text>
+                                    <text x="126" y="146" class="nx-code"><tspan fill="#2dd4bf">$</tspan></text>
+                                    <rect class="nx-cur" x="135" y="139" width="5" height="9" fill="#2dd4bf"/>
+                                </g>
+                            </svg>
+                            <span class="feat-cap">// mail, calendar, net worth, home, a browser pty. one user, passkey at the door</span>
+                        </div>
+                        <div class="feat-body">
+                            <p class="font-mono text-xs text-slate-600 mb-4">~/Nexus <span class="text-slate-700">·</span> go</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-4">Nexus</h3>
+                            <p class="feat-lede mb-4">
+                                A self-hosted life dashboard for exactly one user, shipped as a single Go binary.
+                            </p>
+                            <p class="feat-para mb-7">
+                                The React front end ships inside the binary via <code>go:embed</code>; state lives in
+                                SQLite. Security is the point: passkey-only WebAuthn login, secrets encrypted at rest
+                                with AES-256-GCM, an append-only audit log, and a server bound to loopback behind a
+                                Cloudflare Tunnel. Money is integer cents.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-7">
+                                <span class="chip">Go</span>
+                                <span class="chip">React</span>
+                                <span class="chip">SQLite</span>
+                                <span class="chip">WebAuthn</span>
+                                <span class="chip">Cloudflare Tunnel</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/5">
+                                <span class="status-line"><b>status</b>single user by design · about 15k lines of Go</span>
+                                <a href="https://github.com/KieranK07/Nexus" target="_blank" rel="noopener" class="repo-link">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>KieranK07/Nexus
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- notables -->
+            <div class="reveal zoom" id="notables">
+                <div class="card overflow-hidden">
+                    <div class="feat">
+                        <div class="feat-vis">
+                            <svg viewBox="0 0 320 180" aria-hidden="true">
+                                <!-- mac, recording -->
+                                <rect x="16" y="52" width="64" height="50" rx="5" fill="rgba(6,11,20,0.8)" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+                                <line x1="8" y1="106" x2="88" y2="106" stroke="rgba(148,163,184,0.3)" stroke-width="2" stroke-linecap="round"/>
+                                <g fill="#2dd4bf">
+                                    <rect class="nt-bar" style="--i:0" x="26" y="69" width="2.5" height="16" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:1" x="32" y="65" width="2.5" height="24" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:2" x="38" y="71" width="2.5" height="12" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:3" x="44" y="62" width="2.5" height="30" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:4" x="50" y="67" width="2.5" height="20" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:5" x="56" y="60" width="2.5" height="34" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:6" x="62" y="70" width="2.5" height="14" rx="1.25"/>
+                                    <rect class="nt-bar" style="--i:7" x="68" y="64" width="2.5" height="26" rx="1.25"/>
+                                </g>
+                                <text x="48" y="122" class="nt-lbl" text-anchor="middle">mac · record</text>
+                                <!-- mac -> pc -->
+                                <line x1="80" y1="77" x2="116" y2="77" stroke="rgba(148,163,184,0.18)" stroke-width="1.5"/>
+                                <line class="flow flow-r" x1="80" y1="77" x2="116" y2="77"/>
+                                <text x="98" y="66" class="nt-lbl" text-anchor="middle">tailscale</text>
+                                <!-- windows pc with a gpu -->
+                                <rect x="116" y="46" width="64" height="62" rx="5" fill="rgba(6,11,20,0.8)" stroke="rgba(148,163,184,0.35)" stroke-width="1.5"/>
+                                <rect x="132" y="61" width="32" height="32" rx="3" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.45)"/>
+                                <rect x="139" y="68" width="18" height="18" rx="2" fill="none" stroke="rgba(45,212,191,0.35)"/>
+                                <path d="M136 61 v-4 M144 61 v-4 M152 61 v-4 M160 61 v-4 M136 93 v4 M144 93 v4 M152 93 v4 M160 93 v4 M132 65 h-4 M132 73 h-4 M132 81 h-4 M132 89 h-4 M164 65 h4 M164 73 h4 M164 81 h4 M164 89 h4" stroke="rgba(45,212,191,0.35)" stroke-width="1"/>
+                                <text x="148" y="122" class="nt-lbl" text-anchor="middle">windows gpu</text>
+                                <text x="148" y="132" class="nt-lbl" text-anchor="middle">whisper large-v3</text>
+                                <!-- pc -> vault -->
+                                <line x1="180" y1="77" x2="220" y2="77" stroke="rgba(148,163,184,0.18)" stroke-width="1.5"/>
+                                <line class="flow flow-r" x1="180" y1="77" x2="220" y2="77"/>
+                                <text x="200" y="66" class="nt-lbl" text-anchor="middle">claude</text>
+                                <!-- the vault: a markdown note -->
+                                <path d="M226 42 h44 l16 16 v70 h-60 z" fill="rgba(6,11,20,0.8)" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="M270 42 v16 h16" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" stroke-linejoin="round"/>
+                                <text x="234" y="58" class="nt-md nt-line" style="--i:0"># notes</text>
+                                <rect class="nt-line" style="--i:1" x="234" y="66" width="40" height="3.5" rx="1.75" fill="rgba(148,163,184,0.25)"/>
+                                <rect class="nt-line" style="--i:2" x="234" y="74" width="46" height="3.5" rx="1.75" fill="rgba(148,163,184,0.18)"/>
+                                <rect class="nt-line" style="--i:3" x="234" y="82" width="34" height="3.5" rx="1.75" fill="rgba(148,163,184,0.18)"/>
+                                <rect class="nt-line" style="--i:4" x="234" y="94" width="44" height="3.5" rx="1.75" fill="rgba(148,163,184,0.18)"/>
+                                <rect class="nt-line" style="--i:5" x="234" y="102" width="30" height="3.5" rx="1.75" fill="rgba(148,163,184,0.14)"/>
+                                <rect class="nt-line" style="--i:6" x="234" y="110" width="42" height="3.5" rx="1.75" fill="rgba(148,163,184,0.14)"/>
+                                <text x="256" y="142" class="nt-lbl" text-anchor="middle">vault · markdown</text>
+                            </svg>
+                            <span class="feat-cap">// mac records, the pc's gpu transcribes, the note lands in the vault. a sleeping pc never costs a lecture</span>
+                        </div>
+                        <div class="feat-body">
+                            <p class="font-mono text-xs text-slate-600 mb-4">~/notables <span class="text-slate-700">·</span> swift + node</p>
+                            <h3 class="font-display text-2xl font-bold text-white mb-4">notables</h3>
+                            <p class="feat-lede mb-4">
+                                Records a lecture on the Mac, transcribes it on a Windows GPU, and files it into a Markdown vault.
+                            </p>
+                            <p class="feat-para mb-7">
+                                A SwiftUI recorder hands the audio over Tailscale to a dependency-free Node server on the PC,
+                                which runs whisper large-v3 on CUDA and has Claude file the transcript into the vault.
+                                A durable outbox means a sleeping PC never costs a lecture, and the transcript hits disk
+                                before any model is called.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-7">
+                                <span class="chip">Swift</span>
+                                <span class="chip">SwiftUI</span>
+                                <span class="chip">Node</span>
+                                <span class="chip">whisper</span>
+                                <span class="chip">Tailscale</span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/5">
+                                <span class="status-line"><b>status</b>finished · in daily use</span>
+                                <a href="https://github.com/KieranK07/notables" target="_blank" rel="noopener" class="repo-link">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>KieranK07/notables
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- secondary tier: one line per repo -->
+        <div class="mt-24 sm:mt-28 pt-12 sm:pt-14 border-t border-white/5 relative z-10">
+            <div class="idx-head reveal">
+                <h3 class="font-display text-lg font-semibold text-slate-200">Also on GitHub</h3>
+                <span class="font-mono text-xs text-slate-600">$ ls ~/projects</span>
+            </div>
+            <div class="idx-list">
+
+                <a class="idx reveal" style="transition-delay:0.03s" href="https://github.com/KieranK07/swarf" target="_blank" rel="noopener">
+                    <span class="idx-name">swarf</span>
+                    <span class="idx-lang">rust · wgpu</span>
+                    <span class="idx-desc">GPU falling-sand sandbox: 16 materials at 240 Hz, mass conserved exactly</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.08s" href="https://github.com/KieranK07/claudeyes" target="_blank" rel="noopener">
+                    <span class="idx-name">claudeyes</span>
+                    <span class="idx-lang">swift · python</span>
+                    <span class="idx-desc">Screen perception for a coding agent; wakes it only on the change it didn't predict</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.13s" href="https://github.com/KieranK07/class-royale" target="_blank" rel="noopener">
+                    <span class="idx-name">class-royale</span>
+                    <span class="idx-lang">next.js · typescript</span>
+                    <span class="idx-desc">Replaces my university's course portal; your transcript is read in the browser, never on my server</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.18s" href="https://github.com/KieranK07/fms-admin" target="_blank" rel="noopener">
+                    <span class="idx-name">fms-admin</span>
+                    <span class="idx-lang">go · react</span>
+                    <span class="idx-desc">Self-hosted Minecraft server admin: RCON console, provisioning, backups, TOTP login</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.23s" href="https://github.com/KieranK07/roomba-controller" target="_blank" rel="noopener">
+                    <span class="idx-name">roomba-controller</span>
+                    <span class="idx-lang">python · openscad</span>
+                    <span class="idx-desc">Drives a real Roomba 690 over its serial interface from a WASD web or TUI controller</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.28s" href="https://github.com/KieranK07/authoritative-fps" target="_blank" rel="noopener">
+                    <span class="idx-name">authoritative-fps</span>
+                    <span class="idx-lang">javascript · three.js</span>
+                    <span class="idx-desc">Browser FPS where the client only sends input; a 60 Hz server owns movement and hits</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.33s" href="https://github.com/KieranK07/doordle" target="_blank" rel="noopener">
+                    <span class="idx-name">doordle</span>
+                    <span class="idx-lang">typescript · three.js</span>
+                    <span class="idx-desc">Daily delivery-racing game; one shared route, re-scored server-side by replaying your inputs</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+                <a class="idx reveal" style="transition-delay:0.38s" href="https://github.com/KieranK07/pcb-business-card" target="_blank" rel="noopener">
+                    <span class="idx-name">pcb-business-card</span>
+                    <span class="idx-lang">hardware · kicad</span>
+                    <span class="idx-desc">My business card is a two-layer PCB; Gerbers and drill files, ready for a fab</span>
+                    <i data-lucide="arrow-up-right" class="idx-arrow w-3.5 h-3.5"></i>
+                </a>
+
+            </div>
+            <p class="mt-6 text-right reveal" style="transition-delay:0.42s">
+                <a href="https://github.com/KieranK07" target="_blank" rel="noopener" class="repo-link">
+                    everything else<i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </p>
+        </div>
+
+        <!-- way back, bottom -->
+        <div class="mt-20 sm:mt-24 flex flex-wrap items-center justify-center gap-4 reveal relative z-10">
+            <a href="index.html#contact" class="btn-primary" data-magnet>
+                <i data-lucide="mail" class="w-4 h-4"></i>Get in touch
+            </a>
+            <a href="index.html" class="btn-ghost" data-magnet>
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>Back to the main page
+            </a>
+        </div>
+    </section>
+
+
+
+    <!-- ── FOOTER ── -->
+    <footer class="py-10 border-t border-white/5 text-center font-mono text-xs text-slate-700 space-y-2 relative z-10">
+        <p class="text-slate-600">&lt;/kieran&gt;</p>
+        <p>static html, no build step &mdash;
+            <a href="https://github.com/KieranK07/KieranK07.github.io" target="_blank" rel="noopener"
+               class="hover:text-accent-neon transition-colors">source</a>
+        </p>
+        <p>&copy; 2026 Kieran Kelly &mdash; chadnerd.lol</p>
+    </footer>
+
+
+
+    <script src="assets/site.js"></script>
+
+</body>
+</html>

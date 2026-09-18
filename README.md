@@ -4,6 +4,6 @@ This repository contains the source code for my personal portfolio website.
 
 ## Portfolio Website
 
-The portfolio website (`index.html`) is a single-page application built with HTML, Tailwind CSS, Three.js, and JavaScript. It showcases my skills, education, and projects.
+The site is two static pages, `index.html` (experience, Encogito, toolkit, contact) and `projects.html` (the projects), sharing `assets/site.css` and `assets/site.js`. Built with HTML, Tailwind CSS (CDN), Three.js and plain JavaScript; there is no build step.
 
-To run the website locally, simply open the `index.html` file in a web browser.
+To run it locally, open `index.html` in a web browser.
