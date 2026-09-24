@@ -1,0 +1,5 @@
+.DS_Store
+.claude/settings.local.json
+# headless Chrome verification screenshots (see CLAUDE.md)
+out.png
+node_modules/
