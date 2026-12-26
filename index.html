@@ -10,7 +10,7 @@
     <meta property="og:description" content="Kieran Kelly, software developer and hardware hacker. Computer science at Franciscan University, research intern on DUNE.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chadnerd.lol/">
-    <meta property="og:image" content="https://chadnerd.lol/assets/img/swarf.webp">
+    <meta property="og:image" content="https://chadnerd.lol/assets/img/nexus.webp">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161719'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='%23e8b75f' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 <section class="intro">
     <h1>Kieran Kelly</h1>
     <p class="role">Software Developer &amp; Hardware Hacker</p>
-    <p class="lead">Computer science student at Franciscan University, from Northern VA. Works on vulnerability scanning, self-hosted systems and low-level projects, and is now starting out in bug bounty hunting.</p>
+    <p class="lead">Computer science student at Franciscan University, from Northern VA. Works on vulnerability scanning, self-hosted systems and patching compiled code, and is now starting out in bug bounty hunting.</p>
     <div class="links" id="contact">
         <a href="https://github.com/KieranK07">GitHub <span>KieranK07</span></a>
         <a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn <span>kieran-kelly07</span></a>
@@ -41,7 +41,7 @@
 
 <section id="security">
     <h2>Security</h2>
-    <p class="note">Security work on the job, and how my own projects handle logins, secrets and untrusted clients.</p>
+    <p class="note">What I do on the job, and in my own projects.</p>
     <div class="cards">
         <article class="card">
             <div>
@@ -66,23 +66,9 @@
         </article>
         <article class="card">
             <div>
-                <h3><a href="https://github.com/KieranK07/fms-admin">fms-admin</a></h3>
-                <p>Password plus TOTP on every login, lockout after five failures, CSRF tokens, an RCON command whitelist, and an audit log of every login and destructive action.</p>
-                <p class="meta">Go, React</p>
-            </div>
-        </article>
-        <article class="card">
-            <div>
-                <h3><a href="https://github.com/KieranK07/class-royale">class-royale</a></h3>
-                <p>Reads transcripts from behind the university's single sign-on without a server ever holding a session. The browser extension is limited to one host and never touches a cookie.</p>
-                <p class="meta">TypeScript, browser extension</p>
-            </div>
-        </article>
-        <article class="card">
-            <div>
-                <h3><a href="https://github.com/KieranK07/authoritative-fps">authoritative-fps</a></h3>
-                <p>Multiplayer netcode that treats the client as hostile. Players send input only, and the server decides movement, hits and damage.</p>
-                <p class="meta">JavaScript, Node</p>
+                <h3>Binary patching</h3>
+                <p>ROUNDS mods broke when the game updated. These tools scan the compiled DLLs, find the calls that no longer exist, and rewrite them without the source. <a href="https://github.com/KieranK07/rounds-porting-toolkit">Toolkit</a>, <a href="https://github.com/KieranK07/DuctTape">DuctTape</a></p>
+                <p class="meta">C#, .NET, BepInEx</p>
             </div>
         </article>
     </div>
@@ -139,9 +125,9 @@
     <div class="cards">
         <article class="card">
             <div>
-                <h3><a href="projects.html#backquest">backquest</a></h3>
-                <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB&#8209;C cable.</p>
-                <p class="meta">Rust, wintun, adb</p>
+                <h3><a href="projects.html#nexus">Nexus</a></h3>
+                <p>Self-hosted dashboard for email, calendar, net worth and smart home, in one binary.</p>
+                <p class="meta">Go, React, SQLite</p>
             </div>
         </article>
         <article class="card">
@@ -153,16 +139,16 @@
         </article>
         <article class="card">
             <div>
-                <h3><a href="projects.html#lethalmac">lethalmac</a></h3>
-                <p>Runs your own Steam copy of Lethal Company natively on Apple Silicon Macs.</p>
-                <p class="meta">C#, C, C++, Python</p>
+                <h3><a href="projects.html#ducttape">DuctTape</a></h3>
+                <p>Keeps old ROUNDS mods working on the current version of the game.</p>
+                <p class="meta">C#, BepInEx</p>
             </div>
         </article>
         <article class="card">
             <div>
-                <h3><a href="projects.html#swarf">swarf</a></h3>
-                <p>Falling-sand sandbox simulated on the GPU at 240 Hz.</p>
-                <p class="meta">Rust, wgpu</p>
+                <h3><a href="projects.html#backquest">backquest</a></h3>
+                <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB&#8209;C cable.</p>
+                <p class="meta">Rust, wintun, adb</p>
             </div>
         </article>
     </div>

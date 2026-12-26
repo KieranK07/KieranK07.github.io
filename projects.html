@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#161719">
     <title>Projects | Kieran Kelly</title>
-    <meta name="description" content="Projects by Kieran Kelly: backquest, Nexus, notables and more, with source on GitHub.">
+    <meta name="description" content="Projects by Kieran Kelly: Nexus, notables, DuctTape and more, with source on GitHub.">
     <meta property="og:title" content="Projects | Kieran Kelly">
-    <meta property="og:description" content="Projects by Kieran Kelly: backquest, Nexus, notables and more, with source on GitHub.">
+    <meta property="og:description" content="Projects by Kieran Kelly: Nexus, notables, DuctTape and more, with source on GitHub.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chadnerd.lol/projects.html">
     <meta property="og:image" content="https://chadnerd.lol/assets/img/nexus.webp">
@@ -29,21 +29,6 @@
 
 <main>
 <div class="intro"><h1>Projects</h1></div>
-
-<section class="project" id="backquest">
-    <div>
-        <h2>backquest</h2>
-        <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB-C cable. It's <a href="https://github.com/Genymobile/gnirehtet">gnirehtet</a> with the roles swapped.</p>
-        <p class="meta">Rust. Works end to end on real hardware.</p>
-        <p><a href="https://github.com/KieranK07/backquest">Source on GitHub</a></p>
-    </div>
-    <ol class="path">
-        <li><b>Windows 11 PC</b> <span>wintun adapter captures all traffic</span></li>
-        <li><b>USB-C cable</b> <span>TCP through adb forward</span></li>
-        <li><b>Quest 3</b> <span>relay handles NAT and sockets</span></li>
-        <li><b>WiFi</b> <span>out to the internet</span></li>
-    </ol>
-</section>
 
 <section class="project" id="nexus">
     <div>
@@ -74,73 +59,75 @@
     </ol>
 </section>
 
+<section class="project" id="ducttape">
+    <div>
+        <h2>DuctTape</h2>
+        <p>Keeps old ROUNDS mods working after the December 2025 game update. It patches each mod as the game starts, so nobody has to wait for the author.</p>
+        <p>Built on the ROUNDS Porting Toolkit, a scanner and fixer for mod developers.</p>
+        <p class="meta">C#, BepInEx</p>
+        <p><a href="https://github.com/KieranK07/DuctTape">Source on GitHub</a></p>
+    </div>
+    <ol class="path">
+        <li><b>Scan</b> <span>reads every compiled mod before it loads</span></li>
+        <li><b>Patch</b> <span>rewrites calls the update removed or renamed</span></li>
+        <li><b>Back up</b> <span>keeps the original, so it can be undone</span></li>
+        <li><b>Run</b> <span>fixes what only breaks in the game</span></li>
+    </ol>
+</section>
+
 <section>
     <h2>More projects</h2>
-    <div class="cards">
-        <article class="card" id="lethalmac">
-            <img src="assets/img/lethalmac.webp" width="1200" height="600" alt="LethalMac banner: play Lethal Company natively on Apple Silicon Macs">
+    <ul class="list">
+        <li id="backquest">
+            <h3><a href="https://github.com/KieranK07/backquest">backquest</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/lethalmac">lethalmac</a></h3>
-                <p>Turns your own Steam copy of Lethal Company into a native Apple Silicon app. No game files in the repo.</p>
-                <p class="meta">C#, C, C++, Python</p>
+                <p>Internet for an offline Windows 11 PC through a Quest 3's WiFi, over USB&#8209;C.</p>
+                <p class="meta">Rust</p>
             </div>
-        </article>
-        <article class="card" id="swarf">
-            <img src="assets/img/swarf.webp" width="1200" height="600" alt="A sand pile settled at 45 degrees on a stone step">
+        </li>
+        <li id="rounds-porting-toolkit">
+            <h3><a href="https://github.com/KieranK07/rounds-porting-toolkit">rounds-porting-toolkit</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/swarf">swarf</a></h3>
-                <p>Falling-sand sandbox simulated on the GPU at 240 Hz. Sixteen materials, mass conserved exactly.</p>
-                <p class="meta">Rust, wgpu</p>
+                <p>Finds and fixes what the game update broke in a compiled ROUNDS mod, with hot reload.</p>
+                <p class="meta">C#</p>
             </div>
-        </article>
-        <article class="card" id="doordle">
-            <img src="assets/img/doordle.webp" width="1200" height="600" alt="Top-down view of a delivery car driving between city blocks">
+        </li>
+        <li id="crosswind">
+            <h3><a href="https://github.com/KieranK07/crosswind">crosswind</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/doordle">doordle</a></h3>
-                <p>Daily driving game. Everyone gets the same delivery route, fastest time wins. <a href="https://doordle.chadnerd.lol">Play it</a></p>
-                <p class="meta">TypeScript, Three.js</p>
+                <p>Mod manager for Thunderstore games on Mac and Windows. Fork of <a href="https://github.com/Kesomannen/gale">Gale</a>.</p>
+                <p class="meta">Rust, Svelte</p>
             </div>
-        </article>
-        <article class="card" id="class-royale">
-            <img src="assets/img/class-royale.webp" width="1200" height="600" alt="Degree audit for a sample computer science student">
+        </li>
+        <li id="UnboundLib">
+            <h3><a href="https://github.com/KieranK07/UnboundLib">UnboundLib</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/class-royale">class-royale</a></h3>
-                <p>Degree audit and course planner for Franciscan. Transcripts never leave the browser.</p>
-                <p class="meta">TypeScript, Next.js</p>
+                <p>Fork of the ROUNDS modding library that DuctTape ships with.</p>
+                <p class="meta">C#</p>
             </div>
-        </article>
-        <article class="card" id="authoritative-fps">
-            <img src="assets/img/authoritative-fps.webp" width="1200" height="600" alt="First-person view of the arena with health and ammo readouts">
+        </li>
+        <li id="roomba-controller">
+            <h3><a href="https://github.com/KieranK07/roomba-controller">roomba-controller</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/authoritative-fps">authoritative-fps</a></h3>
-                <p>Multiplayer browser shooter prototype. A 60 Hz server decides all movement and hits.</p>
-                <p class="meta">JavaScript, Three.js, Node</p>
-            </div>
-        </article>
-        <article class="card" id="roomba-controller">
-            <img src="assets/img/roomba-controller.webp" width="1200" height="600" alt="Render of the 3D-printed mounts for a computer and depth camera on a Roomba">
-            <div>
-                <h3><a href="https://github.com/KieranK07/roomba-controller">roomba-controller</a></h3>
                 <p>WASD control for a Roomba 690 over its serial port, from a browser or terminal.</p>
                 <p class="meta">Python, OpenSCAD</p>
             </div>
-        </article>
-        <article class="card">
+        </li>
+        <li id="lethalmac">
+            <h3><a href="https://github.com/KieranK07/lethalmac">lethalmac</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/claudeyes">claudeyes</a></h3>
-                <p>Tells Claude Code about screen changes it didn't cause. Prototype.</p>
-                <p class="meta">Python, Swift</p>
+                <p>Runs your own Steam copy of Lethal Company natively on Apple Silicon.</p>
+                <p class="meta">C#, C, C++</p>
             </div>
-        </article>
-        <article class="card">
+        </li>
+        <li id="peak-mac-converter">
+            <h3><a href="https://github.com/KieranK07/peak-mac-converter">peak-mac-converter</a></h3>
             <div>
-                <h3><a href="https://github.com/KieranK07/fms-admin">fms-admin</a></h3>
-                <p>Web panel for running several Minecraft servers on one Windows machine.</p>
-                <p class="meta">Go, React</p>
+                <p>The same idea for PEAK.</p>
+                <p class="meta">C#</p>
             </div>
-        </article>
-    </div>
-    <p class="after"><a href="https://github.com/KieranK07?tab=repositories">Everything else on GitHub</a></p>
+        </li>
+    </ul>
 </section>
 </main>
 

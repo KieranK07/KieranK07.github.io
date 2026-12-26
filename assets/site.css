@@ -58,7 +58,6 @@ h2 + .note { margin-top: 6px; color: var(--soft); }
 .card > div { display: flex; flex-direction: column; flex: 1; padding: 20px 22px; }
 .card p { margin-top: 8px; }
 .card .meta { margin-top: auto; padding-top: 14px; }
-.card img { aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }
 
 .roles { margin-top: 24px; }
 .roles > li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 28px; }
@@ -76,6 +75,10 @@ h2 + .note { margin-top: 6px; color: var(--soft); }
 .path li + li { border-top: 1px solid var(--line); }
 .path b { display: block; font-weight: 600; }
 .path span { color: var(--soft); }
+.list { margin-top: 20px; }
+.list li { display: grid; grid-template-columns: 230px 1fr; gap: 4px 28px; padding: 16px 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list h3 { overflow-wrap: anywhere; }
 .after { margin-top: 24px; }
 
 footer { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
@@ -83,6 +86,6 @@ footer a { color: inherit; }
 
 @media (max-width: 700px) {
     .intro { padding: 36px 0 44px; }
-    .cards, .project, .roles > li { grid-template-columns: 1fr; }
+    .cards, .project, .roles > li, .list li { grid-template-columns: 1fr; }
     .top nav { gap: 20px; }
 }
