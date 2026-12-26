@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#161719">
     <title>Kieran Kelly | Software Developer &amp; Hardware Hacker</title>
     <meta name="description" content="Kieran Kelly, software developer and hardware hacker. Computer science at Franciscan University, research intern on DUNE.">
     <meta property="og:title" content="Kieran Kelly | Software Developer &amp; Hardware Hacker">
@@ -10,114 +11,193 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chadnerd.lol/">
     <meta property="og:image" content="https://chadnerd.lol/assets/img/swarf.webp">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2314161a'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='white' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161719'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='%23e8b75f' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..650&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..650&display=swap">
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="top">
     <a href="index.html">chadnerd.lol</a>
     <nav aria-label="Main">
+        <a href="#security">Security</a>
         <a href="#experience">Experience</a>
         <a href="projects.html">Projects</a>
-        <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <main>
 <section class="intro">
-    <div>
-        <h1>Kieran Kelly</h1>
-        <p class="role">Software Developer &amp; Hardware Hacker</p>
-        <p>Computer science at Franciscan University of Steubenville, class of 2029. Based in Northern VA.</p>
+    <h1>Kieran Kelly</h1>
+    <p class="role">Software Developer &amp; Hardware Hacker</p>
+    <p class="lead">Computer science student at Franciscan University, from Northern VA. Works on vulnerability scanning, self-hosted systems and low-level projects, and is now starting out in bug bounty hunting.</p>
+    <div class="links" id="contact">
+        <a href="https://github.com/KieranK07">GitHub <span>KieranK07</span></a>
+        <a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn <span>kieran-kelly07</span></a>
+        <a href="https://discord.com/users/788394648494276628">Discord <span>kieron.exe</span></a>
     </div>
-    <figure>
-        <picture>
-            <source srcset="assets/img/pour-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="assets/img/pour.webp" width="640" height="360" alt="Sand pouring into a pool of water, sinking and piling up on the floor">
-        </picture>
-        <figcaption><a href="projects.html#swarf">swarf</a>, a GPU sand simulation in Rust</figcaption>
-    </figure>
 </section>
 
-<section class="sec" id="experience">
+<section id="security">
+    <h2>Security</h2>
+    <p class="note">Security work on the job, and how my own projects handle logins, secrets and untrusted clients.</p>
+    <div class="cards">
+        <article class="card">
+            <div>
+                <h3>Vulnerability scanner</h3>
+                <p>Internal tool that checks developers' projects for known vulnerabilities. Built, deployed, and now going into the company build pipeline.</p>
+                <p class="meta">Strategic Business Systems</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3>Federal cloud compliance</h3>
+                <p>Microsoft 365 security for federal work, against NIST 800&#8209;53 and 800&#8209;171, CMMC and FedRAMP. Entra ID, Conditional Access, Purview, Sentinel, Intune.</p>
+                <p class="meta">Strategic Business Systems</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/Nexus">Nexus</a></h3>
+                <p>Passkey-only login with an Argon2id-hashed recovery code. Google and bank tokens are encrypted with AES&#8209;256&#8209;GCM. The server listens on loopback only, behind a Cloudflare Tunnel.</p>
+                <p class="meta">Go, WebAuthn, SQLite</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/fms-admin">fms-admin</a></h3>
+                <p>Password plus TOTP on every login, lockout after five failures, CSRF tokens, an RCON command whitelist, and an audit log of every login and destructive action.</p>
+                <p class="meta">Go, React</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/class-royale">class-royale</a></h3>
+                <p>Reads transcripts from behind the university's single sign-on without a server ever holding a session. The browser extension is limited to one host and never touches a cookie.</p>
+                <p class="meta">TypeScript, browser extension</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/authoritative-fps">authoritative-fps</a></h3>
+                <p>Multiplayer netcode that treats the client as hostile. Players send input only, and the server decides movement, hits and damage.</p>
+                <p class="meta">JavaScript, Node</p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="experience">
     <h2>Experience</h2>
-    <!-- Newest first. Copy one .item to add a role. -->
-    <div>
-        <article class="item">
-            <h3>Research Intern, AI &amp; Physics</h3>
-            <p class="meta"><a href="https://www.dunescience.org/">DUNE Experiment</a>, Fermilab &amp; SURF (remote). May 2026 &ndash; Present</p>
-            <p>Building ARID with Dr. Psihas. Physicists ask questions in plain English and get answers from DUNE's C++ reconstruction code, using retrieval-augmented generation (RAG).</p>
-        </article>
-        <article class="item">
-            <h3>IT Infrastructure &amp; Software Development Intern</h3>
-            <p class="meta"><a href="https://www.sbsplanet.com/">Strategic Business Systems</a>, Washington, DC Metro (now remote). May 2026 &ndash; Present</p>
-            <p>Built an internal tool that scans developers' projects for known vulnerabilities, now going into the build pipeline. Started on federal Microsoft 365 compliance: NIST 800&#8209;53 and 800&#8209;171, CMMC, FedRAMP.</p>
-        </article>
-        <article class="item">
-            <h3>Web Rebuild for a Free Medical Clinic</h3>
-            <p class="meta">Client work. In progress</p>
-            <p>Accessibility, SEO, analytics, and patient intake and appointment-request forms.</p>
-        </article>
-        <article class="item">
-            <h3>IT Help Desk Technician</h3>
-            <p class="meta"><a href="https://dynamiccampus.com/">Dynamic Campus</a>, Steubenville, OH. Feb 2025 &ndash; Sep 2026</p>
-            <p>Hardware, software and network support. Wrote scripts and documentation to cut repeat tickets.</p>
-        </article>
-    </div>
+    <ul class="roles">
+        <li>
+            <span class="when">Jul 2026 &ndash; Present</span>
+            <div>
+                <h3>Cofounder</h3>
+                <p class="meta"><a href="https://encogito.com">Encogito</a></p>
+                <p>Custom, hand-coded websites for small businesses. Clients own everything built for them.</p>
+            </div>
+        </li>
+        <li>
+            <span class="when">May 2026 &ndash; Present</span>
+            <div>
+                <h3>Research Intern, AI &amp; Physics</h3>
+                <p class="meta"><a href="https://www.dunescience.org/">DUNE Experiment</a>, Fermilab &amp; SURF (remote)</p>
+                <p>Building ARID with Dr. Psihas. Physicists ask questions in plain English and get answers from DUNE's C++ reconstruction code, using retrieval-augmented generation (RAG).</p>
+            </div>
+        </li>
+        <li>
+            <span class="when">May 2026 &ndash; Present</span>
+            <div>
+                <h3>IT Infrastructure &amp; Software Development Intern</h3>
+                <p class="meta"><a href="https://www.sbsplanet.com/">Strategic Business Systems</a>, Washington, DC Metro (now remote)</p>
+                <p>Started on the government compliance team, now on software development. Built the vulnerability scanner above.</p>
+            </div>
+        </li>
+        <li>
+            <span class="when">In progress</span>
+            <div>
+                <h3>Web Rebuild for a Free Medical Clinic</h3>
+                <p class="meta">Client work</p>
+                <p>Accessibility, SEO, analytics, and patient intake and appointment-request forms.</p>
+            </div>
+        </li>
+        <li>
+            <span class="when">Feb 2025 &ndash; Sep 2026</span>
+            <div>
+                <h3>IT Help Desk Technician</h3>
+                <p class="meta"><a href="https://dynamiccampus.com/">Dynamic Campus</a>, Steubenville, OH</p>
+                <p>Hardware, software and network support. Wrote scripts and documentation to cut repeat tickets.</p>
+            </div>
+        </li>
+    </ul>
 </section>
 
-<section class="sec" id="encogito">
-    <h2>Encogito</h2>
-    <div class="item">
-        <h3>Cofounder</h3>
-        <p class="meta">Jul 2026 &ndash; Present</p>
-        <p>Custom, hand-coded websites for small businesses. Clients own everything built for them.</p>
-        <p><a href="https://encogito.com">encogito.com</a></p>
-    </div>
-</section>
-
-<section class="sec" id="education">
-    <h2>Education</h2>
-    <div>
-        <article class="item">
-            <h3>Franciscan University of Steubenville</h3>
-            <p class="meta">2025 &ndash; 2029 (expected)</p>
-            <p>B.S. Computer Science, minors in Math and Software Engineering.</p>
-        </article>
-        <article class="item">
-            <h3>Carb&oslash;n Engineer</h3>
-            <p class="meta">Internal certification, Strategic Business Systems</p>
-            <p>SBS's in-house tool for bringing government contractors up to NIST, CMMC and FedRAMP standards.</p>
-        </article>
-    </div>
-</section>
-
-<section class="sec" id="builds">
+<section id="builds">
     <h2>Projects</h2>
-    <div>
-        <ul class="rows">
-            <li><a href="projects.html#backquest">backquest</a> <span>Internet for an offline Windows PC through a Quest 3, over USB-C</span></li>
-            <li><a href="projects.html#nexus">Nexus</a> <span>Self-hosted personal dashboard in one Go binary</span></li>
-            <li><a href="projects.html#notables">notables</a> <span>Records lectures, transcribes them on a GPU, files the notes</span></li>
-        </ul>
-        <p><a href="projects.html">All projects</a></p>
+    <div class="cards">
+        <article class="card">
+            <div>
+                <h3><a href="projects.html#backquest">backquest</a></h3>
+                <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB&#8209;C cable.</p>
+                <p class="meta">Rust, wintun, adb</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="projects.html#notables">notables</a></h3>
+                <p>Records a lecture on the Mac, transcribes it on a Windows GPU, and files the notes.</p>
+                <p class="meta">Swift, Node, Whisper</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="projects.html#lethalmac">lethalmac</a></h3>
+                <p>Runs your own Steam copy of Lethal Company natively on Apple Silicon Macs.</p>
+                <p class="meta">C#, C, C++, Python</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="projects.html#swarf">swarf</a></h3>
+                <p>Falling-sand sandbox simulated on the GPU at 240 Hz.</p>
+                <p class="meta">Rust, wgpu</p>
+            </div>
+        </article>
     </div>
+    <p class="after"><a href="projects.html">All projects</a></p>
 </section>
 
-<section class="sec" id="contact">
-    <h2>Contact</h2>
-    <div>
-        <ul class="rows">
-            <li><a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn</a> <span>Best way to reach me</span></li>
-            <li><a href="https://github.com/KieranK07">GitHub</a> <span>KieranK07</span></li>
-        </ul>
-    </div>
+<section id="education">
+    <h2>Education</h2>
+    <ul class="roles">
+        <li>
+            <span class="when">2025 &ndash; 2029 (expected)</span>
+            <div>
+                <h3>Franciscan University of Steubenville</h3>
+                <p class="meta">B.S. Computer Science</p>
+                <p>Minors in Math and Software Engineering.</p>
+            </div>
+        </li>
+        <li>
+            <span class="when">Certification</span>
+            <div>
+                <h3>Carb&oslash;n Engineer</h3>
+                <p class="meta">Strategic Business Systems, internal</p>
+                <p>SBS's in-house tool for bringing government contractors up to NIST, CMMC and FedRAMP standards.</p>
+            </div>
+        </li>
+    </ul>
 </section>
 </main>
 
-<footer>&copy; 2026 Kieran Kelly. <a href="https://github.com/KieranK07/KieranK07.github.io">Site source</a></footer>
+<footer>
+    <span>&copy; 2026 Kieran Kelly</span>
+    <a href="https://github.com/KieranK07">GitHub</a>
+    <a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn</a>
+    <a href="https://discord.com/users/788394648494276628">Discord</a>
+    <a href="https://github.com/KieranK07/KieranK07.github.io">Site source</a>
+</footer>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#161719">
     <title>Projects | Kieran Kelly</title>
     <meta name="description" content="Projects by Kieran Kelly: backquest, Nexus, notables and more, with source on GitHub.">
     <meta property="og:title" content="Projects | Kieran Kelly">
@@ -10,26 +11,26 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chadnerd.lol/projects.html">
     <meta property="og:image" content="https://chadnerd.lol/assets/img/nexus.webp">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2314161a'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='white' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161719'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='%23e8b75f' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..650&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..650&display=swap">
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="top">
     <a href="index.html">chadnerd.lol</a>
     <nav aria-label="Main">
+        <a href="index.html#security">Security</a>
         <a href="index.html#experience">Experience</a>
         <a href="projects.html" aria-current="page">Projects</a>
-        <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <main>
-<div class="page-head"><h1>Projects</h1></div>
+<div class="intro"><h1>Projects</h1></div>
 
-<article class="project" id="backquest">
+<section class="project" id="backquest">
     <div>
         <h2>backquest</h2>
         <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB-C cable. It's <a href="https://github.com/Genymobile/gnirehtet">gnirehtet</a> with the roles swapped.</p>
@@ -42,9 +43,9 @@
         <li><b>Quest 3</b> <span>relay handles NAT and sockets</span></li>
         <li><b>WiFi</b> <span>out to the internet</span></li>
     </ol>
-</article>
+</section>
 
-<article class="project" id="nexus">
+<section class="project" id="nexus">
     <div>
         <h2>Nexus</h2>
         <p>Self-hosted dashboard for one person: email, calendar, net worth, smart home, and a shell in the browser.</p>
@@ -56,9 +57,9 @@
         <img src="assets/img/nexus.webp" width="1000" height="720" alt="Nexus home screen with a console button and cards for net worth, calendar, email and smart home">
         <figcaption>Home screen with demo data</figcaption>
     </figure>
-</article>
+</section>
 
-<article class="project" id="notables">
+<section class="project" id="notables">
     <div>
         <h2>notables</h2>
         <p>Records a lecture on the Mac, transcribes it on a Windows GPU, and files a Markdown note with a summary and homework dates.</p>
@@ -71,60 +72,84 @@
         <li><b>Claude</b> <span>pulls out the summary, key terms and homework</span></li>
         <li><b>Vault</b> <span>note shows up in the Mac app</span></li>
     </ol>
-</article>
-
-<section class="more">
-    <h2>More projects</h2>
-    <div class="grid">
-        <article id="swarf">
-            <img src="assets/img/swarf.webp" width="1200" height="750" alt="A sand pile settled at 45 degrees on a stone step">
-            <h3><a href="https://github.com/KieranK07/swarf">swarf</a></h3>
-            <p>Falling-sand sandbox simulated on the GPU at 240 Hz. Sixteen materials, mass conserved exactly.</p>
-            <p class="meta">Rust, wgpu</p>
-        </article>
-        <article id="doordle">
-            <img src="assets/img/doordle.webp" width="1200" height="750" alt="Top-down view of a delivery car driving between city blocks">
-            <h3><a href="https://github.com/KieranK07/doordle">doordle</a></h3>
-            <p>Daily driving game. Everyone gets the same delivery route, fastest time wins. <a href="https://doordle.chadnerd.lol">Play it</a></p>
-            <p class="meta">TypeScript, Three.js</p>
-        </article>
-        <article id="class-royale">
-            <img src="assets/img/class-royale.webp" width="1200" height="750" alt="Degree audit for a sample computer science student">
-            <h3><a href="https://github.com/KieranK07/class-royale">class-royale</a></h3>
-            <p>Degree audit and course planner for Franciscan. Transcripts never leave the browser.</p>
-            <p class="meta">TypeScript, Next.js</p>
-        </article>
-        <article id="authoritative-fps">
-            <img src="assets/img/authoritative-fps.webp" width="1200" height="750" alt="First-person view of the arena with health and ammo readouts">
-            <h3><a href="https://github.com/KieranK07/authoritative-fps">authoritative-fps</a></h3>
-            <p>Multiplayer browser shooter prototype. A 60 Hz server decides all movement and hits.</p>
-            <p class="meta">JavaScript, Three.js, Node</p>
-        </article>
-        <article id="roomba-controller">
-            <img src="assets/img/roomba-controller.webp" width="1200" height="750" alt="Render of the 3D-printed mounts for a computer and depth camera on a Roomba">
-            <h3><a href="https://github.com/KieranK07/roomba-controller">roomba-controller</a></h3>
-            <p>WASD control for a Roomba 690 over its serial port, from a browser or terminal.</p>
-            <p class="meta">Python, OpenSCAD</p>
-        </article>
-    </div>
-    <ul class="rows">
-        <li><a href="https://github.com/KieranK07/claudeyes">claudeyes</a> <span>Tells Claude Code about screen changes it didn't cause. Prototype. Python, Swift</span></li>
-        <li><a href="https://github.com/KieranK07/fms-admin">fms-admin</a> <span>Web panel for running several Minecraft servers on one Windows machine. Go, React</span></li>
-    </ul>
-    <p><a href="https://github.com/KieranK07?tab=repositories">Everything else on GitHub</a></p>
 </section>
 
-<section class="sec" id="contact">
-    <h2>Contact</h2>
-    <div>
-        <ul class="rows">
-            <li><a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn</a> <span>Best way to reach me</span></li>
-            <li><a href="https://github.com/KieranK07">GitHub</a> <span>KieranK07</span></li>
-        </ul>
+<section>
+    <h2>More projects</h2>
+    <div class="cards">
+        <article class="card" id="lethalmac">
+            <img src="assets/img/lethalmac.webp" width="1200" height="600" alt="LethalMac banner: play Lethal Company natively on Apple Silicon Macs">
+            <div>
+                <h3><a href="https://github.com/KieranK07/lethalmac">lethalmac</a></h3>
+                <p>Turns your own Steam copy of Lethal Company into a native Apple Silicon app. No game files in the repo.</p>
+                <p class="meta">C#, C, C++, Python</p>
+            </div>
+        </article>
+        <article class="card" id="swarf">
+            <img src="assets/img/swarf.webp" width="1200" height="600" alt="A sand pile settled at 45 degrees on a stone step">
+            <div>
+                <h3><a href="https://github.com/KieranK07/swarf">swarf</a></h3>
+                <p>Falling-sand sandbox simulated on the GPU at 240 Hz. Sixteen materials, mass conserved exactly.</p>
+                <p class="meta">Rust, wgpu</p>
+            </div>
+        </article>
+        <article class="card" id="doordle">
+            <img src="assets/img/doordle.webp" width="1200" height="600" alt="Top-down view of a delivery car driving between city blocks">
+            <div>
+                <h3><a href="https://github.com/KieranK07/doordle">doordle</a></h3>
+                <p>Daily driving game. Everyone gets the same delivery route, fastest time wins. <a href="https://doordle.chadnerd.lol">Play it</a></p>
+                <p class="meta">TypeScript, Three.js</p>
+            </div>
+        </article>
+        <article class="card" id="class-royale">
+            <img src="assets/img/class-royale.webp" width="1200" height="600" alt="Degree audit for a sample computer science student">
+            <div>
+                <h3><a href="https://github.com/KieranK07/class-royale">class-royale</a></h3>
+                <p>Degree audit and course planner for Franciscan. Transcripts never leave the browser.</p>
+                <p class="meta">TypeScript, Next.js</p>
+            </div>
+        </article>
+        <article class="card" id="authoritative-fps">
+            <img src="assets/img/authoritative-fps.webp" width="1200" height="600" alt="First-person view of the arena with health and ammo readouts">
+            <div>
+                <h3><a href="https://github.com/KieranK07/authoritative-fps">authoritative-fps</a></h3>
+                <p>Multiplayer browser shooter prototype. A 60 Hz server decides all movement and hits.</p>
+                <p class="meta">JavaScript, Three.js, Node</p>
+            </div>
+        </article>
+        <article class="card" id="roomba-controller">
+            <img src="assets/img/roomba-controller.webp" width="1200" height="600" alt="Render of the 3D-printed mounts for a computer and depth camera on a Roomba">
+            <div>
+                <h3><a href="https://github.com/KieranK07/roomba-controller">roomba-controller</a></h3>
+                <p>WASD control for a Roomba 690 over its serial port, from a browser or terminal.</p>
+                <p class="meta">Python, OpenSCAD</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/claudeyes">claudeyes</a></h3>
+                <p>Tells Claude Code about screen changes it didn't cause. Prototype.</p>
+                <p class="meta">Python, Swift</p>
+            </div>
+        </article>
+        <article class="card">
+            <div>
+                <h3><a href="https://github.com/KieranK07/fms-admin">fms-admin</a></h3>
+                <p>Web panel for running several Minecraft servers on one Windows machine.</p>
+                <p class="meta">Go, React</p>
+            </div>
+        </article>
     </div>
+    <p class="after"><a href="https://github.com/KieranK07?tab=repositories">Everything else on GitHub</a></p>
 </section>
 </main>
 
-<footer>&copy; 2026 Kieran Kelly. <a href="https://github.com/KieranK07/KieranK07.github.io">Site source</a></footer>
+<footer>
+    <span>&copy; 2026 Kieran Kelly</span>
+    <a href="https://github.com/KieranK07">GitHub</a>
+    <a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn</a>
+    <a href="https://discord.com/users/788394648494276628">Discord</a>
+    <a href="https://github.com/KieranK07/KieranK07.github.io">Site source</a>
+</footer>
 </body>
 </html>
