@@ -33,45 +33,45 @@
 <section class="project" id="nexus">
     <div>
         <h2>Nexus</h2>
-        <p>A dashboard I made just for me. It has my email, calendar, net worth and smart home, plus a terminal I can use from the browser.</p>
-        <p>I host it myself. You need my passkey to log in, and the only way to reach it from outside is a Cloudflare Tunnel.</p>
+        <p>Self-hosted dashboard for one person: email, calendar, net worth, smart home, and a shell in the browser.</p>
+        <p>Passkey login, secrets encrypted at rest, reachable only through a Cloudflare Tunnel. Ships as a single binary.</p>
         <p class="meta">Go, React, SQLite</p>
         <p><a href="https://github.com/KieranK07/Nexus">Source on GitHub</a></p>
     </div>
     <figure>
         <img src="assets/img/nexus.webp" width="1000" height="720" alt="Nexus home screen with a console button and cards for net worth, calendar, email and smart home">
-        <figcaption>The home screen (that's demo data, not my real net worth)</figcaption>
+        <figcaption>Home screen with demo data</figcaption>
     </figure>
 </section>
 
 <section class="project" id="notables">
     <div>
         <h2>notables</h2>
-        <p>Records my lectures on my Mac, sends the audio to my PC to get transcribed, and gives me back notes with a summary and any homework that got mentioned.</p>
-        <p class="meta">Swift, Node, Whisper. I use it every day.</p>
+        <p>Records a lecture on the Mac, transcribes it on a Windows GPU, and files a Markdown note with a summary and homework dates.</p>
+        <p class="meta">Swift, Node, Whisper. In daily use.</p>
         <p><a href="https://github.com/KieranK07/notables">Source on GitHub</a></p>
     </div>
     <ol class="path">
-        <li><b>Mac app</b> <span>records the class and uploads it over Tailscale</span></li>
-        <li><b>Windows PC</b> <span>runs Whisper large-v3 on the GPU</span></li>
-        <li><b>Claude</b> <span>turns the transcript into notes</span></li>
-        <li><b>Vault</b> <span>the notes get saved as Markdown and show up in the Mac app</span></li>
+        <li><b>Mac app</b> <span>records, queues, uploads over Tailscale</span></li>
+        <li><b>Windows PC</b> <span>Whisper large-v3 writes the transcript to disk</span></li>
+        <li><b>Claude</b> <span>pulls out the summary, key terms and homework</span></li>
+        <li><b>Vault</b> <span>note shows up in the Mac app</span></li>
     </ol>
 </section>
 
 <section class="project" id="ducttape">
     <div>
         <h2>DuctTape</h2>
-        <p>The December 2025 ROUNDS update broke a lot of mods. DuctTape patches them when the game starts, so you don't have to wait on the author to update theirs.</p>
-        <p>It runs on my <a href="#rounds-porting-toolkit">porting toolkit</a>, which mod authors can also use to fix their own mods.</p>
+        <p>Keeps old ROUNDS mods working after the December 2025 game update. It patches each mod as the game starts, so nobody has to wait for the author.</p>
+        <p>Built on the ROUNDS Porting Toolkit, a scanner and fixer for mod developers.</p>
         <p class="meta">C#, BepInEx</p>
         <p><a href="https://github.com/KieranK07/DuctTape">Source on GitHub</a></p>
     </div>
     <ol class="path">
-        <li><b>Scan</b> <span>checks every mod before the game loads it</span></li>
-        <li><b>Patch</b> <span>rewrites the calls that got renamed or removed</span></li>
-        <li><b>Back up</b> <span>saves the original in case you want it back</span></li>
-        <li><b>Run</b> <span>fixes the stuff that only breaks once you're playing</span></li>
+        <li><b>Scan</b> <span>reads every compiled mod before it loads</span></li>
+        <li><b>Patch</b> <span>rewrites calls the update removed or renamed</span></li>
+        <li><b>Back up</b> <span>keeps the original, so it can be undone</span></li>
+        <li><b>Run</b> <span>fixes what only breaks in the game</span></li>
     </ol>
 </section>
 
@@ -81,49 +81,49 @@
         <li id="backquest">
             <h3><a href="https://github.com/KieranK07/backquest">backquest</a></h3>
             <div>
-                <p>Gets a Windows 11 PC online using a Quest 3's WiFi, over a USB&#8209;C cable. It's <a href="https://github.com/Genymobile/gnirehtet">gnirehtet</a> but backwards.</p>
+                <p>Internet for an offline Windows 11 PC through a Quest 3's WiFi, over USB&#8209;C.</p>
                 <p class="meta">Rust</p>
             </div>
         </li>
         <li id="rounds-porting-toolkit">
             <h3><a href="https://github.com/KieranK07/rounds-porting-toolkit">rounds-porting-toolkit</a></h3>
             <div>
-                <p>For mod authors. Shows what the update broke in your mod, fixes what it can, and can reload the mod without restarting the game.</p>
+                <p>Finds and fixes what the game update broke in a compiled ROUNDS mod, with hot reload.</p>
                 <p class="meta">C#</p>
             </div>
         </li>
         <li id="crosswind">
             <h3><a href="https://github.com/KieranK07/crosswind">crosswind</a></h3>
             <div>
-                <p>A Thunderstore mod manager for Mac and Windows, forked from <a href="https://github.com/Kesomannen/gale">Gale</a>.</p>
+                <p>Mod manager for Thunderstore games on Mac and Windows. Fork of <a href="https://github.com/Kesomannen/gale">Gale</a>.</p>
                 <p class="meta">Rust, Svelte</p>
             </div>
         </li>
         <li id="UnboundLib">
             <h3><a href="https://github.com/KieranK07/UnboundLib">UnboundLib</a></h3>
             <div>
-                <p>My fork of the ROUNDS modding library, it's the version DuctTape comes with.</p>
+                <p>Fork of the ROUNDS modding library that DuctTape ships with.</p>
                 <p class="meta">C#</p>
             </div>
         </li>
         <li id="roomba-controller">
             <h3><a href="https://github.com/KieranK07/roomba-controller">roomba-controller</a></h3>
             <div>
-                <p>Drive a Roomba 690 with WASD, from the browser or a terminal.</p>
+                <p>WASD control for a Roomba 690 over its serial port, from a browser or terminal.</p>
                 <p class="meta">Python, OpenSCAD</p>
             </div>
         </li>
         <li id="lethalmac">
             <h3><a href="https://github.com/KieranK07/lethalmac">lethalmac</a></h3>
             <div>
-                <p>Turns your Steam copy of Lethal Company into a real Mac app.</p>
+                <p>Runs your own Steam copy of Lethal Company natively on Apple Silicon.</p>
                 <p class="meta">C#, C, C++</p>
             </div>
         </li>
         <li id="peak-mac-converter">
             <h3><a href="https://github.com/KieranK07/peak-mac-converter">peak-mac-converter</a></h3>
             <div>
-                <p>Same thing but for PEAK.</p>
+                <p>The same idea for PEAK.</p>
                 <p class="meta">C#</p>
             </div>
         </li>

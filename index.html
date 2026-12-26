@@ -31,7 +31,7 @@
 <section class="intro">
     <h1>Kieran Kelly</h1>
     <p class="role">Software Developer &amp; Hardware Hacker</p>
-    <p class="lead">I'm a computer science student at Franciscan University, from Northern VA. I work in security and software at my internship, and I just started getting into bug bounty hunting.</p>
+    <p class="lead">Computer science student at Franciscan University, from Northern VA. Works on vulnerability scanning, self-hosted systems and patching compiled code, and is now starting out in bug bounty hunting.</p>
     <div class="links" id="contact">
         <a href="https://github.com/KieranK07">GitHub <span>KieranK07</span></a>
         <a href="https://www.linkedin.com/in/kkellyexe/">LinkedIn <span>kkellyexe</span></a>
@@ -41,33 +41,33 @@
 
 <section id="security">
     <h2>Security</h2>
-    <p class="note">Some of it's from work, some of it's my own stuff.</p>
+    <p class="note">What I do on the job, and in my own projects.</p>
     <div class="cards">
         <article class="card">
             <div>
                 <h3>Vulnerability scanner</h3>
-                <p>I built a tool that checks our developers' projects for known vulnerabilities. It's in use at the company, and we're adding it to the build pipeline now.</p>
+                <p>Internal tool that checks developers' projects for known vulnerabilities. Built, deployed, and now going into the company build pipeline.</p>
                 <p class="meta">Strategic Business Systems</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3>Federal cloud compliance</h3>
-                <p>I started out on the team that gets Microsoft 365 up to federal standards (NIST 800&#8209;53 and 800&#8209;171, CMMC, FedRAMP). I worked with Entra ID, Conditional Access, Purview, Sentinel and Intune.</p>
+                <p>Microsoft 365 security for federal work, against NIST 800&#8209;53 and 800&#8209;171, CMMC and FedRAMP. Entra ID, Conditional Access, Purview, Sentinel, Intune.</p>
                 <p class="meta">Strategic Business Systems</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3><a href="https://github.com/KieranK07/Nexus">Nexus</a></h3>
-                <p>My dashboard has my email and bank info in it, so I locked it down. You log in with a passkey, the Google and bank tokens are encrypted with AES&#8209;256&#8209;GCM, and the server only listens on localhost behind a Cloudflare Tunnel.</p>
+                <p>Passkey-only login with an Argon2id-hashed recovery code. Google and bank tokens are encrypted with AES&#8209;256&#8209;GCM. The server listens on loopback only, behind a Cloudflare Tunnel.</p>
                 <p class="meta">Go, WebAuthn, SQLite</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3>Binary patching</h3>
-                <p>An update to the game ROUNDS broke a lot of its mods. I wrote tools that go through the compiled DLLs, find the calls that don't exist anymore and rewrite them, no source code needed. <a href="https://github.com/KieranK07/rounds-porting-toolkit">Toolkit</a>, <a href="https://github.com/KieranK07/DuctTape">DuctTape</a></p>
+                <p>ROUNDS mods broke when the game updated. These tools scan the compiled DLLs, find the calls that no longer exist, and rewrite them without the source. <a href="https://github.com/KieranK07/rounds-porting-toolkit">Toolkit</a>, <a href="https://github.com/KieranK07/DuctTape">DuctTape</a></p>
                 <p class="meta">C#, .NET, BepInEx</p>
             </div>
         </article>
@@ -82,7 +82,7 @@
             <div>
                 <h3>Cofounder</h3>
                 <p class="meta"><a href="https://encogito.com">Encogito</a></p>
-                <p>We make websites for small businesses. Everything's coded by hand, and the client owns all of it.</p>
+                <p>Custom, hand-coded websites for small businesses. Clients own everything built for them.</p>
             </div>
         </li>
         <li>
@@ -90,7 +90,7 @@
             <div>
                 <h3>Research Intern, AI &amp; Physics</h3>
                 <p class="meta"><a href="https://www.dunescience.org/">DUNE Experiment</a>, Fermilab &amp; SURF (remote)</p>
-                <p>I'm working with Dr. Psihas on ARID, a RAG tool for DUNE. Physicists can ask a question about the experiment's C++ reconstruction code in plain English and get an answer from the actual source files.</p>
+                <p>Building ARID with Dr. Psihas. Physicists ask questions in plain English and get answers from DUNE's C++ reconstruction code, using retrieval-augmented generation (RAG).</p>
             </div>
         </li>
         <li>
@@ -98,7 +98,7 @@
             <div>
                 <h3>IT Infrastructure &amp; Software Development Intern</h3>
                 <p class="meta"><a href="https://www.sbsplanet.com/">Strategic Business Systems</a>, Washington, DC Metro (now remote)</p>
-                <p>I started on the government compliance team and moved over to software development. The vulnerability scanner up above is from here.</p>
+                <p>Started on the government compliance team, now on software development. Built the vulnerability scanner above.</p>
             </div>
         </li>
         <li>
@@ -106,7 +106,7 @@
             <div>
                 <h3>IT Help Desk Technician</h3>
                 <p class="meta"><a href="https://dynamiccampus.com/">Dynamic Campus</a>, Steubenville, OH</p>
-                <p>I fixed hardware, software and network problems, and wrote some scripts and docs so we'd stop getting the same tickets.</p>
+                <p>Hardware, software and network support. Wrote scripts and documentation to cut repeat tickets.</p>
             </div>
         </li>
     </ul>
@@ -118,28 +118,28 @@
         <article class="card">
             <div>
                 <h3><a href="projects.html#nexus">Nexus</a></h3>
-                <p>The dashboard I run for my email, calendar, net worth and smart home.</p>
+                <p>Self-hosted dashboard for email, calendar, net worth and smart home, in one binary.</p>
                 <p class="meta">Go, React, SQLite</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3><a href="projects.html#notables">notables</a></h3>
-                <p>Records my lectures and turns them into notes.</p>
+                <p>Records a lecture on the Mac, transcribes it on a Windows GPU, and files the notes.</p>
                 <p class="meta">Swift, Node, Whisper</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3><a href="projects.html#ducttape">DuctTape</a></h3>
-                <p>Gets old ROUNDS mods working on the current version of the game.</p>
+                <p>Keeps old ROUNDS mods working on the current version of the game.</p>
                 <p class="meta">C#, BepInEx</p>
             </div>
         </article>
         <article class="card">
             <div>
                 <h3><a href="projects.html#backquest">backquest</a></h3>
-                <p>Gets a Windows PC online through a Quest 3's WiFi, over a USB&#8209;C cable.</p>
+                <p>Gives an offline Windows 11 PC internet through a Quest 3's WiFi, over a USB&#8209;C cable.</p>
                 <p class="meta">Rust, wintun, adb</p>
             </div>
         </article>
@@ -163,7 +163,7 @@
             <div>
                 <h3>Carb&oslash;n Engineer</h3>
                 <p class="meta">Strategic Business Systems, internal</p>
-                <p>Carb&oslash;n is the tool SBS uses to get government contractors up to NIST, CMMC and FedRAMP standards.</p>
+                <p>SBS's in-house tool for bringing government contractors up to NIST, CMMC and FedRAMP standards.</p>
             </div>
         </li>
     </ul>
