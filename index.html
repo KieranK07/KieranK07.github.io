@@ -1,634 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kieran Kelly — CS student at Franciscan University. Systems and hardware projects in Rust, Swift and Go; research intern on the DUNE neutrino experiment.">
-    <meta name="theme-color" content="#060b14">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kieran Kelly | Software Developer &amp; Hardware Hacker</title>
+    <meta name="description" content="Kieran Kelly, software developer and hardware hacker. Computer science at Franciscan University, research intern on DUNE.">
     <meta property="og:title" content="Kieran Kelly | Software Developer &amp; Hardware Hacker">
-    <meta property="og:description" content="Systems and hardware projects in Rust, Swift and Go. Research intern on the DUNE neutrino experiment.">
+    <meta property="og:description" content="Kieran Kelly, software developer and hardware hacker. Computer science at Franciscan University, research intern on DUNE.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chadnerd.lol/">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='90' fill='%232dd4bf' text-anchor='middle' dominant-baseline='central' font-family='Times New Roman, serif'%3EK%3C/text%3E%3C/svg%3E">
-    <title>Kieran Kelly | Software Developer &amp; Hardware Hacker</title>
-
+    <meta property="og:image" content="https://chadnerd.lol/assets/img/swarf.webp">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2314161a'/%3E%3Ctext x='50' y='76' font-size='74' font-weight='700' fill='white' text-anchor='middle' font-family='Arial,sans-serif'%3EK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@1.41.0/dist/umd/lucide.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'SF Mono', 'monospace'],
-                    },
-                    colors: {
-                        'primary-dark': '#060b14',
-                        'accent-neon': '#2dd4bf',
-                        'accent-blue': '#38bdf8',
-                    },
-                }
-            }
-        }
-    </script>
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..650&display=swap">
     <link rel="stylesheet" href="assets/site.css">
-    <noscript><style>.reveal, .nx-tile, .nx-spark-dot, .nt-line, .tk-row, .enc-services li { opacity: 1; transform: none; } .nx-spark { stroke-dashoffset: 0; }</style></noscript>
-
 </head>
 <body>
+<header class="top">
+    <a href="index.html">chadnerd.lol</a>
+    <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <!-- Background layers -->
-    <div id="bg" aria-hidden="true">
-        <div id="bg-dots"></div>
-        <div class="blob" id="blob-a"></div>
-        <div class="blob" id="blob-b"></div>
-        <div class="blob" id="blob-c"></div>
-        <div id="bg-vignette"></div>
+<main>
+<section class="intro">
+    <div>
+        <h1>Kieran Kelly</h1>
+        <p class="role">Software Developer &amp; Hardware Hacker</p>
+        <p>Computer science at Franciscan University of Steubenville, class of 2029. Based in Northern VA.</p>
     </div>
-
-    <!-- Ambient three.js object -->
-    <div id="ambient-canvas" aria-hidden="true"></div>
-
-    <!-- Film grain -->
-    <div id="grain" aria-hidden="true"></div>
-
-    <!-- Cursor glow (fine pointers only) -->
-    <div id="cursor-glow" aria-hidden="true"></div>
-
-    <!-- Scroll progress bar -->
-    <div id="scroll-progress"></div>
-
-    <!-- Ripple container -->
-    <div id="ripple-container"></div>
-
-    <!-- Floating notification container -->
-    <div id="floating-notification-container" class="fixed inset-0 pointer-events-none z-[100]"></div>
-
-
-
-    <!-- ── HEADER ── -->
-    <header class="fixed top-0 z-30 w-full">
-        <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex justify-between items-center">
-            <a href="#hero" id="header-logo"
-               class="font-mono text-sm tracking-wider transition-opacity duration-200 hover:opacity-80">
-                <span class="text-slate-500 logo-path">~/kieran</span><span class="text-accent-blue"> $ </span><span class="text-accent-neon font-bold">K.K.</span>
-            </a>
-            <div class="flex items-center gap-5 sm:gap-7">
-                <a href="#experience"   class="nav-link">experience</a>
-                <a href="#encogito"     class="nav-link hidden sm:inline">encogito</a>
-                <a href="#toolkit"      class="nav-link hidden md:inline">toolkit</a>
-                <a href="projects.html" class="nav-link">projects</a>
-                <a href="#contact"      class="nav-link">contact</a>
-            </div>
-        </nav>
-    </header>
-
-
-
-    <!-- ── 1. HERO ── -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20">
-        <div id="hero-inner" class="relative z-10 max-w-3xl w-full text-center px-6 py-12 sm:py-16">
-        <div id="hero-mouse">
-
-            <p class="h-rev font-mono text-accent-neon/70 text-xs sm:text-sm tracking-widest mb-6 uppercase"
-               style="animation-delay:0.18s">
-                $ whoami<span class="cursor"></span>
-            </p>
-
-            <h1 class="hero-name font-display font-bold tracking-tight leading-[0.95] text-slate-100 mb-6"
-                style="font-size:clamp(3.2rem, 10vw, 6.8rem)">
-                <span class="hword" aria-hidden="true"
-                    ><span class="lt" style="animation-delay:0.32s">K</span
-                    ><span class="lt" style="animation-delay:0.36s">i</span
-                    ><span class="lt" style="animation-delay:0.40s">e</span
-                    ><span class="lt" style="animation-delay:0.44s">r</span
-                    ><span class="lt" style="animation-delay:0.48s">a</span
-                    ><span class="lt" style="animation-delay:0.52s">n</span
-                ></span>
-                <span class="hword" aria-hidden="true"
-                    ><span class="lt" style="animation-delay:0.60s">K</span
-                    ><span class="lt" style="animation-delay:0.64s">e</span
-                    ><span class="lt" style="animation-delay:0.68s">l</span
-                    ><span class="lt" style="animation-delay:0.72s">l</span
-                    ><span class="lt" style="animation-delay:0.76s">y</span
-                ></span>
-                <span class="sr-only">Kieran Kelly</span>
-            </h1>
-
-            <p class="h-rev text-xl sm:text-2xl font-light text-slate-300 mb-3"
-               style="animation-delay:0.85s">
-                Software Developer <span class="text-slate-500">&amp;</span>
-                <span class="serif-accent">Hardware Hacker</span>
-            </p>
-
-            <p class="h-rev font-mono text-sm text-slate-500 mb-10" style="animation-delay:0.95s">
-                <span class="text-accent-blue/60">// </span>digital to physical
-            </p>
-
-            <div class="h-rev flex flex-wrap items-center justify-center gap-4 mb-12"
-                 style="animation-delay:1.05s">
-                <a href="projects.html" class="btn-primary" data-magnet>
-                    <i data-lucide="terminal" class="w-4 h-4"></i>View Projects
-                </a>
-                <a href="#contact" class="btn-ghost" data-magnet>
-                    <i data-lucide="mail" class="w-4 h-4"></i>Get in touch
-                </a>
-            </div>
-
-            <div class="h-rev flex flex-wrap items-center justify-center gap-x-6 gap-y-2
-                        font-mono text-xs text-slate-600" style="animation-delay:1.18s">
-                <span class="flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3 h-3 text-accent-neon/50"></i>Northern VA
-                </span>
-                <span class="flex items-center gap-1.5">
-                    <i data-lucide="graduation-cap" class="w-3 h-3 text-accent-neon/50"></i>CS @ Franciscan
-                </span>
-                <span class="flex items-center gap-1.5">
-                    <i data-lucide="cpu" class="w-3 h-3 text-accent-neon/50"></i>Systems · Security · AI
-                </span>
-            </div>
-
-        </div>
-        </div>
-
-        <div id="scroll-cue" class="h-rev" style="animation-delay:1.6s">
-            <span class="font-mono text-[10px] tracking-[0.3em] text-slate-600">SCROLL</span>
-            <span class="cue-line"></span>
-        </div>
-    </section>
-
-
-
-    <!-- ── 2. EXPERIENCE ── -->
-    <section id="experience" class="py-24 sm:py-28 max-w-4xl mx-auto px-5 sm:px-8 border-t border-white/5 relative">
-
-        <div class="relative text-center mb-16 reveal z-10">
-            <span class="sec-ghost" aria-hidden="true">01</span>
-            <div class="relative">
-                <span class="kicker">// 01 — experience</span>
-                <h2 class="font-display text-4xl sm:text-[2.75rem] font-bold tracking-tight text-slate-100">Experience</h2>
-                <div class="heading-rule"></div>
-            </div>
-        </div>
-
-        <!--
-            ENTRY TEMPLATE — to add a role, copy one .tl-entry block and edit its fields:
-              1. dates (.tl-head > .tl-date; keep the status-dot span only while ongoing; optional .xp-tag beside it)
-              2. title (h3)
-              3. org + place (p)            4. body (one or two <p>) + optional .tl-tech line
-              5. link (a)
-            Order is reverse-chronological. Alternate tl-left / tl-right (with reveal from-left /
-            from-right) as you go; the line-draw and dots handle any number of entries.
-            "hot" on a .tl-entry gives it the accent treatment (currently DUNE).
-        -->
-        <div class="timeline relative z-10" id="timeline">
-            <div class="tl-line"><div class="tl-line-fill" id="tl-fill"></div></div>
-
-            <!-- 01 — DUNE -->
-            <div class="tl-entry tl-left hot reveal from-left" style="transition-delay:0.05s">
-                <span class="tl-dot"></span>
-                <div class="card p-7 sm:p-8">
-                    <div class="tl-head">
-                        <span class="tl-date"><span class="status-dot"></span>May 2026 – Present</span>
-                    </div>
-                    <h3 class="font-display text-xl font-semibold text-white mb-1">Research Intern &mdash; AI &amp; Physics</h3>
-                    <p class="text-accent-neon/80 text-sm font-medium mb-3">
-                        DUNE Experiment &mdash; Fermilab, IL &amp; SURF, SD (remote)
-                    </p>
-                    <p class="text-slate-400 text-sm mb-3 leading-relaxed">
-                        Under Dr. Psihas with the Deep Underground Neutrino Experiment &mdash; a Fermilab-led
-                        collaboration firing neutrinos 1,300 km underground.
-                    </p>
-                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-                        Building ARID, a question-answering system over the DUNE experiment's reconstruction
-                        codebase with hundreds of thousands of lines of C++. A physicist asks a question in plain
-                        English and gets an answer built from the actual source files using a custom RAG approach.
-                    </p>
-                    <p class="tl-tech">Python · RAG · vector search · LLMs · information retrieval</p>
-                    <a href="https://www.dunescience.org/" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-blue/70 hover:text-accent-neon transition-colors">
-                        <i data-lucide="external-link" class="w-3 h-3"></i>dunescience.org
-                    </a>
-                </div>
-            </div>
-
-            <!-- 02 — SBS -->
-            <div class="tl-entry tl-right reveal from-right" style="transition-delay:0.05s">
-                <span class="tl-dot"></span>
-                <div class="card p-7">
-                    <div class="tl-head">
-                        <span class="tl-date"><span class="status-dot"></span>May 2026 – Present</span>
-                    </div>
-                    <h3 class="font-display text-lg font-semibold text-white mb-1">IT Infrastructure &amp; Software Development Intern</h3>
-                    <p class="text-accent-neon/80 text-sm font-medium mb-3">
-                        Strategic Business Systems (SBS) &mdash; Washington, DC Metro · remote since fall 2026
-                    </p>
-                    <p class="text-slate-400 text-sm mb-3 leading-relaxed">
-                        Built and deployed an internal tool that scans developers' projects for known
-                        vulnerabilities, now being wired into the company build pipeline. Also reviewed and
-                        improved the JSM onboarding and offboarding forms, and completed a knowledge-base audit.
-                    </p>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        Started on the government compliance team (Microsoft 365 security and authorization in
-                        federal cloud); now remote, on software development.
-                    </p>
-                    <p class="tl-tech">CMMC · FedRAMP · NIST SP 800-53 / 800-171 · RMF · ATO · CUI · Entra ID · Conditional Access · PIM · Purview · Sentinel · Intune · STIGs · GCC / GCC High</p>
-                    <a href="https://www.sbsplanet.com/" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-blue/70 hover:text-accent-neon transition-colors">
-                        <i data-lucide="external-link" class="w-3 h-3"></i>sbsplanet.com
-                    </a>
-                </div>
-            </div>
-
-            <!-- 03 — Clinic web rebuild (client work; client deliberately unnamed) -->
-            <div class="tl-entry tl-left reveal from-left" style="transition-delay:0.05s">
-                <span class="tl-dot"></span>
-                <div class="card p-7">
-                    <div class="tl-head">
-                        <span class="tl-date"><span class="status-dot"></span>in progress</span>
-                    </div>
-                    <h3 class="font-display text-lg font-semibold text-white mb-1">Web Rebuild for a Free Medical Clinic</h3>
-                    <p class="text-accent-neon/80 text-sm font-medium mb-3">
-                        Client work &mdash; a free clinic serving uninsured patients in my area
-                    </p>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        A full rebuild of the clinic's web presence, still underway: accessibility and SEO work,
-                        analytics with impact reporting, and patient-facing intake and appointment-request flows.
-                    </p>
-                    <p class="tl-tech">accessibility · SEO · analytics · impact reporting · intake and appointment requests</p>
-                </div>
-            </div>
-
-            <!-- 04 — Dynamic Campus -->
-            <div class="tl-entry tl-right reveal from-right" style="transition-delay:0.05s">
-                <span class="tl-dot"></span>
-                <div class="card p-7">
-                    <div class="tl-head">
-                        <span class="tl-date">Feb 2025 – Sep 2026</span>
-                    </div>
-                    <h3 class="font-display text-lg font-semibold text-white mb-1">IT Help Desk Technician</h3>
-                    <p class="text-accent-neon/80 text-sm font-medium mb-3">
-                        Dynamic Campus &mdash; Steubenville, OH
-                    </p>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        IT Support Intern providing helpdesk support across hardware, software, and networking.
-                        Developed automation scripts and maintained documentation to reduce recurring ticket volume.
-                    </p>
-                    <p class="tl-tech">hardware · software · networking · automation scripts · documentation</p>
-                    <a href="https://dynamiccampus.com/" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1.5 font-mono text-xs text-accent-blue/70 hover:text-accent-neon transition-colors">
-                        <i data-lucide="external-link" class="w-3 h-3"></i>dynamiccampus.com
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- education + credentials, compact -->
-        <div class="mt-20 max-w-xl mx-auto reveal relative z-10" style="transition-delay:0.08s">
-            <div class="card p-6 sm:p-7">
-                <div class="flex items-center gap-2 mb-4 font-mono text-xs text-slate-600">
-                    <span class="w-2 h-2 rounded-full bg-accent-neon/60"></span>
-                    ~/education
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <h3 class="font-display text-lg font-semibold text-white">Franciscan University of Steubenville</h3>
-                    <span class="font-mono text-xs text-slate-500 shrink-0">2025 – 2029 (expected)</span>
-                </div>
-                <p class="text-accent-neon/80 text-sm mt-1">
-                    B.S. Computer Science &mdash; minor in Math &amp; Software Engineering
-                </p>
-
-                <div class="mt-5 pt-4 border-t border-white/5">
-                    <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-slate-600 mb-2">credentials</p>
-                    <p class="text-slate-200 text-sm font-medium">Carb&oslash;n Engineer</p>
-                    <p class="text-slate-500 text-sm leading-relaxed mt-1">
-                        Internal certification from Strategic Business Systems: working with Carb&oslash;n, SBS's
-                        in-house tool, to bring government contractors up to NIST, CMMC and FedRAMP standards.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- ── 3. ENCOGITO ── -->
-    <section id="encogito" class="py-24 sm:py-28 max-w-4xl mx-auto px-5 sm:px-8 border-t border-white/5 relative">
-
-        <div class="relative text-center mb-12 reveal z-10">
-            <span class="sec-ghost" aria-hidden="true">02</span>
-            <div class="relative">
-                <span class="kicker">// 02 — studio</span>
-                <h2 class="font-display text-4xl sm:text-[2.75rem] font-bold tracking-tight text-slate-100">Encogito</h2>
-                <div class="heading-rule"></div>
-                <p class="sec-intro">My web design company. Custom websites for small business.</p>
-            </div>
-        </div>
-
-        <div class="reveal zoom relative z-10" style="transition-delay:0.08s">
-            <div class="card overflow-hidden">
-                <div class="enc">
-                    <div class="enc-main">
-                        <p class="font-mono text-xs text-slate-600 mb-5">cofounder <span class="text-slate-700">·</span> encogito.com</p>
-                        <p class="enc-tag">Websites that <span class="serif-accent">actually fit.</span></p>
-                        <p class="text-slate-400 text-sm leading-relaxed mt-6 mb-8">
-                            Hand-coded rather than templated, built for speed and for every screen. Clients own
-                            everything built for them: no long-term contracts, no vendor lock-in.
-                        </p>
-                        <a href="https://encogito.com" target="_blank" rel="noopener" class="btn-ghost" data-magnet>
-                            encogito.com<i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                    <ul class="enc-services">
-                        <li style="--i:0">
-                            <span class="enc-k">01</span>
-                            <span class="enc-n">Design</span>
-                            <span class="enc-d">custom, not picked from a template</span>
-                        </li>
-                        <li style="--i:1">
-                            <span class="enc-k">02</span>
-                            <span class="enc-n">Development</span>
-                            <span class="enc-d">hand-coded, built for speed and every device</span>
-                        </li>
-                        <li style="--i:2">
-                            <span class="enc-k">03</span>
-                            <span class="enc-n">SEO</span>
-                            <span class="enc-d">search engine optimisation</span>
-                        </li>
-                        <li style="--i:3">
-                            <span class="enc-k">04</span>
-                            <span class="enc-n">Care</span>
-                            <span class="enc-d">optional monthly plan: hosting, updates and edits</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- ── 4. TOOLKIT ── -->
-    <section id="toolkit" class="py-24 sm:py-28 max-w-3xl mx-auto px-5 sm:px-8 border-t border-white/5 relative">
-
-        <div class="relative text-center mb-12 reveal z-10">
-            <span class="sec-ghost" aria-hidden="true">03</span>
-            <div class="relative">
-                <span class="kicker">// 03 — toolkit</span>
-                <h2 class="font-display text-4xl sm:text-[2.75rem] font-bold tracking-tight text-slate-100">What I work in</h2>
-                <div class="heading-rule"></div>
-                <p class="sec-intro">Languages and tools by where they've been used. Every entry links to the code or the role behind it.</p>
-            </div>
-        </div>
-
-        <div class="reveal zoom relative z-10" style="transition-delay:0.1s">
-            <div class="card overflow-hidden">
-                <div class="term-bar">
-                    <span class="term-dot" style="background:#ef4444;opacity:.7"></span>
-                    <span class="term-dot" style="background:#facc15;opacity:.7"></span>
-                    <span class="term-dot" style="background:#4ade80;opacity:.7"></span>
-                    <span class="ml-3 font-mono text-xs text-slate-600">kieran@chadnerd:~ $ cat toolkit.conf</span>
-                </div>
-                <div class="px-6 py-6 sm:px-9 sm:py-7">
-
-                    <div class="tk-row" style="--i:0">
-                        <span class="tk-key">rust</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/backquest" target="_blank" rel="noopener">backquest</a>
-                            <a href="https://github.com/KieranK07/swarf" target="_blank" rel="noopener">swarf</a>
-                        </span>
-                        <span class="tk-note">networking, wgpu compute</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:1">
-                        <span class="tk-key">swift</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/notables" target="_blank" rel="noopener">notables</a>
-                            <a href="https://github.com/KieranK07/claudeyes" target="_blank" rel="noopener">claudeyes</a>
-                        </span>
-                        <span class="tk-note">native macOS: SwiftUI, ScreenCaptureKit</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:2">
-                        <span class="tk-key">go</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/Nexus" target="_blank" rel="noopener">Nexus</a>
-                            <a href="https://github.com/KieranK07/fms-admin" target="_blank" rel="noopener">fms-admin</a>
-                        </span>
-                        <span class="tk-note">self-hosted services, WebAuthn, TOTP, RCON</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:3">
-                        <span class="tk-key">typescript</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/class-royale" target="_blank" rel="noopener">class-royale</a>
-                            <a href="https://github.com/KieranK07/doordle" target="_blank" rel="noopener">doordle</a>
-                            <a href="https://github.com/KieranK07/authoritative-fps" target="_blank" rel="noopener">authoritative-fps</a>
-                        </span>
-                        <span class="tk-note">next.js, browser extensions, three.js, netcode (the fps is plain js)</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:4">
-                        <span class="tk-key">python</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/roomba-controller" target="_blank" rel="noopener">roomba-controller</a>
-                            <a href="https://github.com/KieranK07/claudeyes" target="_blank" rel="noopener">claudeyes</a>
-                        </span>
-                        <span class="tk-note">serial protocols, websockets, agent tooling</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:5">
-                        <span class="tk-key">hardware</span>
-                        <span class="tk-val">
-                            <a href="https://github.com/KieranK07/pcb-business-card" target="_blank" rel="noopener">pcb-business-card</a>
-                            <a href="https://github.com/KieranK07/roomba-controller" target="_blank" rel="noopener">roomba-controller</a>
-                            <a href="https://github.com/KieranK07/backquest" target="_blank" rel="noopener">backquest</a>
-                        </span>
-                        <span class="tk-note">KiCad, OpenSCAD, Roomba Open Interface, wintun + Quest 3</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:6">
-                        <span class="tk-key">web</span>
-                        <span class="tk-val">
-                            <a href="https://encogito.com" target="_blank" rel="noopener">Encogito</a>
-                            <a href="#experience">clinic rebuild</a>
-                            <a href="https://github.com/KieranK07/class-royale" target="_blank" rel="noopener">class-royale</a>
-                        </span>
-                        <span class="tk-note">hand-coded client sites; accessibility, SEO, analytics</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:7">
-                        <span class="tk-key">security</span>
-                        <span class="tk-val">
-                            <a href="#experience">vulnerability scanner at SBS</a>
-                            <a href="#experience">M365 / Entra ID hardening</a>
-                            <span>permission-based pentesting</span>
-                        </span>
-                        <span class="tk-note">Hack The Box, Kali. where I'm heading: offensive security</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:8">
-                        <span class="tk-key">ai</span>
-                        <span class="tk-val">
-                            <a href="#experience">RAG over DUNE's C++ codebase</a>
-                            <a href="https://github.com/KieranK07/claudeyes" target="_blank" rel="noopener">claudeyes</a>
-                            <a href="https://github.com/KieranK07/notables" target="_blank" rel="noopener">notables</a>
-                        </span>
-                        <span class="tk-note">embeddings and vector search, whisper on CUDA, agent perception</span>
-                    </div>
-
-                    <div class="tk-row" style="--i:9">
-                        <span class="tk-key">infra</span>
-                        <span class="tk-val">
-                            <a href="#experience">federal cloud compliance</a>
-                            <a href="#experience">help desk</a>
-                        </span>
-                        <span class="tk-note">NIST / FedRAMP / CMMC, Intune, Sentinel, Purview; Windows and Linux administration</span>
-                    </div>
-
-                    <p class="mt-5 font-mono text-[11px] text-slate-600">
-                        <span class="text-slate-700"># </span>no percentages. if it's listed, there's code or a role behind it.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- ── 5. PROJECTS SIGNPOST — three names and a link. The section itself lives on projects.html;
-         keep this to one line per project, no cards, no paragraphs, no ghost numeral. ── -->
-    <aside id="builds" class="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-t border-white/5 relative z-10" aria-labelledby="builds-h">
-        <div class="reveal">
-            <div class="idx-head">
-                <h3 id="builds-h" class="font-display text-lg font-semibold text-slate-200">Projects</h3>
-                <a href="projects.html" class="repo-link">all projects<i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
-            </div>
-            <div class="idx-list">
-                <a class="idx" href="projects.html#backquest">
-                    <span class="idx-name">backquest</span>
-                    <span class="idx-lang">rust</span>
-                    <span class="idx-desc">Internet for a Windows PC through a Quest 3, over USB-C</span>
-                    <i data-lucide="arrow-right" class="idx-arrow to-page w-3.5 h-3.5"></i>
-                </a>
-                <a class="idx" href="projects.html#nexus">
-                    <span class="idx-name">Nexus</span>
-                    <span class="idx-lang">go</span>
-                    <span class="idx-desc">Self-hosted life dashboard for one user, one Go binary</span>
-                    <i data-lucide="arrow-right" class="idx-arrow to-page w-3.5 h-3.5"></i>
-                </a>
-                <a class="idx" href="projects.html#notables">
-                    <span class="idx-name">notables</span>
-                    <span class="idx-lang">swift + node</span>
-                    <span class="idx-desc">Records a lecture, transcribes it on a GPU, files it into a vault</span>
-                    <i data-lucide="arrow-right" class="idx-arrow to-page w-3.5 h-3.5"></i>
-                </a>
-            </div>
-            <p class="mt-4 px-1 font-mono text-[11px] text-slate-600">
-                <span class="text-slate-700"># </span>eight more, with source, on the <a href="projects.html" class="hover:text-accent-neon transition-colors underline decoration-dotted underline-offset-[3px]">projects page</a>
-            </p>
-        </div>
-    </aside>
-
-
-
-    <!-- ── 6. CONTACT ── -->
-    <section id="contact" class="py-24 sm:py-28 max-w-6xl mx-auto px-5 sm:px-8 border-t border-white/5 relative">
-
-        <div class="relative text-center mb-12 reveal z-10">
-            <span class="sec-ghost" aria-hidden="true">04</span>
-            <div class="relative">
-                <span class="kicker">// 04 — contact</span>
-                <h2 class="font-display text-4xl sm:text-[2.75rem] font-bold tracking-tight text-slate-100">Connect</h2>
-                <div class="heading-rule"></div>
-                <p class="sec-intro">Internships, research, a site for your business, or a question about one of the projects above. Email or LinkedIn both reach me.</p>
-            </div>
-        </div>
-
-        <!-- terminal window card -->
-        <div class="max-w-md mx-auto reveal zoom relative z-10" style="transition-delay:0.1s">
-            <div class="card overflow-hidden">
-                <div class="term-bar">
-                    <span class="term-dot" style="background:#ef4444;opacity:.7"></span>
-                    <span class="term-dot" style="background:#facc15;opacity:.7"></span>
-                    <span class="term-dot" style="background:#4ade80;opacity:.7"></span>
-                    <span class="ml-3 font-mono text-xs text-slate-600">kieran@chadnerd:~/contact</span>
-                </div>
-
-                <div class="p-7 text-center">
-                    <div class="w-16 h-16 rounded-2xl border border-accent-neon/30
-                                flex items-center justify-center mx-auto mb-4"
-                         style="background:rgba(45,212,191,0.05)">
-                        <span class="text-4xl text-accent-neon leading-none"
-                              style="font-family:'Instrument Serif',serif;font-style:italic">K</span>
-                    </div>
-                    <p class="font-display text-lg font-bold text-white">Kieran Kelly</p>
-                    <p class="font-mono text-xs text-accent-neon/70 mt-1 mb-6 tracking-wide">
-                        Software Developer &amp; Hardware Hacker
-                    </p>
-
-                    <div class="flex flex-col gap-2 mb-6 text-left">
-                        <a href="#" onclick="copyAndBounce(event,'[removed]')"
-                           class="contact-row group">
-                            <i data-lucide="mail" class="w-3.5 h-3.5 text-accent-neon/50 shrink-0"></i>
-                            [removed]
-                            <i data-lucide="copy" class="w-3 h-3 ml-auto opacity-30 group-hover:opacity-70 transition-opacity"></i>
-                        </a>
-                        <a href="https://github.com/KieranK07" target="_blank" rel="noopener"
-                           class="contact-row group">
-                            <svg class="brand text-accent-neon/50" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                            github.com/KieranK07
-                            <i data-lucide="arrow-up-right" class="w-3 h-3 ml-auto opacity-30 group-hover:opacity-70 transition-opacity"></i>
-                        </a>
-                    </div>
-
-                    <a href="https://www.linkedin.com/in/kieran-kelly07/" target="_blank" rel="noopener"
-                       class="btn-primary w-full justify-center" data-magnet>
-                        <svg class="brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- social row -->
-        <div class="flex justify-center gap-8 mt-10 reveal relative z-10" style="transition-delay:0.18s">
-            <a href="https://github.com/KieranK07" target="_blank" rel="noopener" data-magnet aria-label="GitHub"
-               class="inline-block text-slate-600 hover:text-accent-neon transition-colors duration-200">
-                <svg class="brand" style="width:1.5rem;height:1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/kieran-kelly07/" target="_blank" rel="noopener" data-magnet aria-label="LinkedIn"
-               class="inline-block text-slate-600 hover:text-accent-blue transition-colors duration-200">
-                <svg class="brand" style="width:1.5rem;height:1.5rem" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-        </div>
-
-    </section>
-
-
-
-    <!-- ── FOOTER ── -->
-    <footer class="py-10 border-t border-white/5 text-center font-mono text-xs text-slate-700 space-y-2 relative z-10">
-        <p class="text-slate-600">&lt;/kieran&gt;</p>
-        <p>static html, no build step &mdash;
-            <a href="https://github.com/KieranK07/KieranK07.github.io" target="_blank" rel="noopener"
-               class="hover:text-accent-neon transition-colors">source</a>
-        </p>
-        <p>&copy; 2026 Kieran Kelly &mdash; chadnerd.lol</p>
-    </footer>
-
-
-
-    <script src="assets/site.js"></script>
-
+    <figure>
+        <picture>
+            <source srcset="assets/img/pour-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="assets/img/pour.webp" width="640" height="360" alt="Sand pouring into a pool of water, sinking and piling up on the floor">
+        </picture>
+        <figcaption><a href="projects.html#swarf">swarf</a>, a GPU sand simulation in Rust</figcaption>
+    </figure>
+</section>
+
+<section class="sec" id="experience">
+    <h2>Experience</h2>
+    <!-- Newest first. Copy one .item to add a role. -->
+    <div>
+        <article class="item">
+            <h3>Research Intern, AI &amp; Physics</h3>
+            <p class="meta"><a href="https://www.dunescience.org/">DUNE Experiment</a>, Fermilab &amp; SURF (remote). May 2026 &ndash; Present</p>
+            <p>Building ARID with Dr. Psihas. Physicists ask questions in plain English and get answers from DUNE's C++ reconstruction code, using retrieval-augmented generation (RAG).</p>
+        </article>
+        <article class="item">
+            <h3>IT Infrastructure &amp; Software Development Intern</h3>
+            <p class="meta"><a href="https://www.sbsplanet.com/">Strategic Business Systems</a>, Washington, DC Metro (now remote). May 2026 &ndash; Present</p>
+            <p>Built an internal tool that scans developers' projects for known vulnerabilities, now going into the build pipeline. Started on federal Microsoft 365 compliance: NIST 800&#8209;53 and 800&#8209;171, CMMC, FedRAMP.</p>
+        </article>
+        <article class="item">
+            <h3>Web Rebuild for a Free Medical Clinic</h3>
+            <p class="meta">Client work. In progress</p>
+            <p>Accessibility, SEO, analytics, and patient intake and appointment-request forms.</p>
+        </article>
+        <article class="item">
+            <h3>IT Help Desk Technician</h3>
+            <p class="meta"><a href="https://dynamiccampus.com/">Dynamic Campus</a>, Steubenville, OH. Feb 2025 &ndash; Sep 2026</p>
+            <p>Hardware, software and network support. Wrote scripts and documentation to cut repeat tickets.</p>
+        </article>
+    </div>
+</section>
+
+<section class="sec" id="encogito">
+    <h2>Encogito</h2>
+    <div class="item">
+        <h3>Cofounder</h3>
+        <p class="meta">Jul 2026 &ndash; Present</p>
+        <p>Custom, hand-coded websites for small businesses. Clients own everything built for them.</p>
+        <p><a href="https://encogito.com">encogito.com</a></p>
+    </div>
+</section>
+
+<section class="sec" id="education">
+    <h2>Education</h2>
+    <div>
+        <article class="item">
+            <h3>Franciscan University of Steubenville</h3>
+            <p class="meta">2025 &ndash; 2029 (expected)</p>
+            <p>B.S. Computer Science, minors in Math and Software Engineering.</p>
+        </article>
+        <article class="item">
+            <h3>Carb&oslash;n Engineer</h3>
+            <p class="meta">Internal certification, Strategic Business Systems</p>
+            <p>SBS's in-house tool for bringing government contractors up to NIST, CMMC and FedRAMP standards.</p>
+        </article>
+    </div>
+</section>
+
+<section class="sec" id="builds">
+    <h2>Projects</h2>
+    <div>
+        <ul class="rows">
+            <li><a href="projects.html#backquest">backquest</a> <span>Internet for an offline Windows PC through a Quest 3, over USB-C</span></li>
+            <li><a href="projects.html#nexus">Nexus</a> <span>Self-hosted personal dashboard in one Go binary</span></li>
+            <li><a href="projects.html#notables">notables</a> <span>Records lectures, transcribes them on a GPU, files the notes</span></li>
+        </ul>
+        <p><a href="projects.html">All projects</a></p>
+    </div>
+</section>
+
+<section class="sec" id="contact">
+    <h2>Contact</h2>
+    <div>
+        <ul class="rows">
+            <li><a href="https://www.linkedin.com/in/kieran-kelly07/">LinkedIn</a> <span>Best way to reach me</span></li>
+            <li><a href="https://github.com/KieranK07">GitHub</a> <span>KieranK07</span></li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<footer>&copy; 2026 Kieran Kelly. <a href="https://github.com/KieranK07/KieranK07.github.io">Site source</a></footer>
 </body>
 </html>
